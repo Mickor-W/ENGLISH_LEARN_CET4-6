@@ -9,6 +9,7 @@ const puppeteer = require('puppeteer-core');
 const ROOT = __dirname;
 const OUT = path.join(ROOT, 'qa');
 const FILE = path.join(ROOT, 'index.html');
+const LIVE = process.env.QA_URL || '';   /* 设置后验收线上地址而非本地产物 */
 const CHROME = ['/usr/bin/chromium', '/usr/bin/google-chrome', '/usr/bin/chromium-browser'].find(p => fs.existsSync(p));
 
 const VIEWPORTS = [
@@ -102,7 +103,10 @@ async function audit(page, label) {
 (async () => {
   if (!CHROME) { console.error('未找到 chromium'); process.exit(1); }
   fs.mkdirSync(OUT, { recursive: true });
-  const { srv, url } = await serve();
+  const local = LIVE ? null : await serve();
+  const srv = local && local.srv;
+  const url = LIVE || local.url;
+  console.log('验收目标: ' + url);
   const browser = await puppeteer.launch({
     executablePath: CHROME,
     headless: true,
@@ -179,7 +183,8 @@ async function audit(page, label) {
     const persisted = await page.evaluate(() => Object.keys(window.S().ws).length > 0 && !!window.S().exams['c4-read-01']);
     persisted ? ok('刷新后学习数据保留') : note('刷新后数据丢失');
 
-    /* file:// 直开 */
+    /* file:// 直开（仅本地验收） */
+    if (LIVE) { if (errs.length) errs.forEach(e => note(`${vp.name} ${e}`)); else ok(`${vp.name} 无 JS 报错 / 无失败请求`); await page.close(); continue; }
     const p2 = await browser.newPage();
     await p2.setViewport(vp);
     const ferr = [];
@@ -195,7 +200,7 @@ async function audit(page, label) {
   }
 
   await browser.close();
-  srv.close();
+  if (srv) srv.close();
   console.log('\n================ QA 结果 ================');
   console.log('截图目录: ' + OUT);
   if (problems.length) { console.log(`发现 ${problems.length} 个问题：`); problems.forEach(p => console.log(' - ' + p)); process.exit(1); }
