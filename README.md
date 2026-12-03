@@ -4,7 +4,7 @@
 一个 `index.html` 就是整个站点，双击即可离线使用，上传到任意静态托管即得到可分享链接。
 电脑端与手机端均已适配（桌面双栏 / 移动底部导航），学习进度保存在使用者自己的浏览器里，互不干扰。
 
-> 在线体验：部署后把链接填在这里 → `https://<你的用户名>.github.io/<仓库名>/`
+> **在线体验（已部署）：https://mickor-w.github.io/ENGLISH_LEARN_CET4-6/** —— 电脑 / 手机点开即用。
 
 ---
 
@@ -78,7 +78,7 @@ python3 -m http.server 8000
    ```
 2. 打开仓库 **Settings → Pages**。
 3. *Build and deployment* 下：Source 选 **Deploy from a branch**；Branch 选 **main**、目录选 **/ (root)**，保存。
-4. 等 1–2 分钟，页面顶部出现链接：`https://<你的用户名>.github.io/cet-study/`。
+4. 等 1–2 分钟，页面顶部出现链接（本仓库已开启）：`https://mickor-w.github.io/ENGLISH_LEARN_CET4-6/`。
    把这个链接发给同学，电脑 / 手机点开即用。
 
 > 每次修改 `src/` 后运行 `node build.js` 重新生成根目录 `index.html`，再提交推送即可更新线上站点。
