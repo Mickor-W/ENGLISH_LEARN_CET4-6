@@ -1,0 +1,3112 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CET 学习站 · 四六级背单词 + 真题演练</title>
+<meta name="description" content="面向大学生的四六级备考网站：间隔重复背单词、真题风格演练（仔细阅读 / 选词填空 / 长篇匹配 / 翻译 / 写作）、错题本与学习统计。进度保存在本地，免费无广告。">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:title" content="CET 学习站 · 四六级背单词 + 真题演练">
+<meta property="og:description" content="科学背单词 + 真题演练，专为大学生四六级备考设计。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234f46e5'/%3E%3Ctext x='50' y='68' font-size='46' font-family='Georgia,serif' font-weight='bold' fill='white' text-anchor='middle'%3ECET%3C/text%3E%3C/svg%3E">
+<style>
+/* ============ CET 学习站 · 样式 ============ */
+:root{
+  --brand:#4f46e5; --brand-2:#7c3aed; --brand-soft:#eef0ff;
+  --accent:#0891b2; --ok:#059669; --ok-soft:#e7f7f0;
+  --warn:#d97706; --warn-soft:#fdf3e3;
+  --bad:#dc2626; --bad-soft:#fdecec;
+  --bg:#f4f5fb; --surface:#ffffff; --surface-2:#fafbff;
+  --line:#e6e8f2; --line-2:#eef0f7;
+  --tx:#161a2b; --tx-2:#5a6079; --tx-3:#8b91a8;
+  --shadow:0 1px 2px rgba(20,24,50,.05),0 8px 24px -12px rgba(20,24,50,.18);
+  --shadow-lg:0 20px 50px -20px rgba(20,24,50,.35);
+  --r:16px; --r-sm:11px; --r-xs:8px;
+  --nav-h:60px;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+[data-theme=dark]{
+  --brand:#7c7cf5; --brand-2:#a78bfa; --brand-soft:#1e2140;
+  --accent:#22d3ee; --ok:#34d399; --ok-soft:#10281f;
+  --warn:#fbbf24; --warn-soft:#2a2113;
+  --bad:#f87171; --bad-soft:#2d1618;
+  --bg:#0c0e1a; --surface:#151829; --surface-2:#1a1e33;
+  --line:#262b44; --line-2:#1f2438;
+  --tx:#e8eaf4; --tx-2:#a2a9c4; --tx-3:#6f7693;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7);
+  --shadow-lg:0 24px 60px -20px rgba(0,0,0,.8);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--tx);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px; line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+::selection{background:var(--brand);color:#fff}
+
+/* ---------- 布局 ---------- */
+.app{min-height:100vh;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 88%,transparent);
+  backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);
+}
+.topbar-in{max-width:1180px;margin:0 auto;height:var(--nav-h);display:flex;align-items:center;gap:18px;padding:0 18px}
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.brand-mark{
+  width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;
+  font:700 12px/1 ui-serif,Georgia,serif;letter-spacing:.04em;box-shadow:0 4px 12px -4px var(--brand);
+}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15}
+.brand-txt b{font-size:15px}
+.brand-txt small{font-size:11px;color:var(--tx-3);font-weight:400}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{
+  padding:7px 13px;border-radius:99px;font-size:14px;color:var(--tx-2);font-weight:500;
+  transition:.16s;white-space:nowrap;
+}
+.nav a:hover{background:var(--brand-soft);color:var(--brand)}
+.nav a.on{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 4px 14px -6px var(--brand)}
+.topbar-right{display:flex;gap:6px;align-items:center}
+.icon-btn{
+  width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--surface);
+  display:grid;place-items:center;cursor:pointer;transition:.16s;color:var(--tx-2);padding:0;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+.icon-btn svg{width:17px;height:17px}
+.view{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:24px 18px 90px}
+.tabbar{display:none}
+
+/* ---------- 通用组件 ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.card-pad{padding:20px}
+.grid{display:grid;gap:16px}
+.row{display:flex;gap:12px;align-items:center}
+.row-wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spread{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.muted{color:var(--tx-2)}
+.dim{color:var(--tx-3)}
+.small{font-size:13px}
+.tiny{font-size:12px}
+.mono{font-family:var(--mono)}
+.center{text-align:center}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}.mt24{margin-top:24px}
+.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb16{margin-bottom:16px}.mb20{margin-bottom:20px}
+.hide{display:none!important}
+.grow{flex:1}
+
+.page-head{margin-bottom:20px}
+.page-head h1{font-size:24px;margin-bottom:4px}
+.page-head .sub{color:var(--tx-2);font-size:14px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:10px 18px;border-radius:12px;border:1px solid transparent;cursor:pointer;
+  font-size:14px;font-weight:600;transition:.16s;white-space:nowrap;background:var(--surface-2);
+  color:var(--tx);border-color:var(--line);
+}
+.btn:hover{transform:translateY(-1px);border-color:var(--brand);color:var(--brand)}
+.btn:active{transform:translateY(0)}
+.btn svg{width:16px;height:16px;flex:0 0 auto}
+.btn-pri{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent;box-shadow:0 6px 18px -8px var(--brand)}
+.btn-pri:hover{color:#fff;filter:brightness(1.08);box-shadow:0 10px 24px -8px var(--brand)}
+.btn-ok{background:var(--ok);color:#fff;border-color:transparent}
+.btn-ok:hover{color:#fff;filter:brightness(1.06)}
+.btn-bad{background:var(--bad);color:#fff;border-color:transparent}
+.btn-bad:hover{color:#fff;filter:brightness(1.06)}
+.btn-warn{background:var(--warn);color:#fff;border-color:transparent}
+.btn-warn:hover{color:#fff;filter:brightness(1.06)}
+.btn-ghost{background:transparent}
+.btn-sm{padding:6px 12px;font-size:13px;border-radius:9px}
+.btn-lg{padding:14px 26px;font-size:16px;border-radius:14px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+.tag{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--brand-soft);color:var(--brand);line-height:1.5}
+.tag-ok{background:var(--ok-soft);color:var(--ok)}
+.tag-warn{background:var(--warn-soft);color:var(--warn)}
+.tag-bad{background:var(--bad-soft);color:var(--bad)}
+.tag-gray{background:var(--line-2);color:var(--tx-2)}
+
+.chip{
+  padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);
+  font-size:13px;font-weight:600;cursor:pointer;transition:.16s;color:var(--tx-2);
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+
+.progress{height:8px;background:var(--line-2);border-radius:99px;overflow:hidden}
+.progress > i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--brand-2));transition:width .4s cubic-bezier(.4,0,.2,1)}
+.progress.thin{height:5px}
+
+.divider{height:1px;background:var(--line);margin:16px 0;border:0}
+
+.stat-num{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat-lbl{font-size:12px;color:var(--tx-3);margin-top:2px}
+
+.ring{display:block}
+.ring circle{fill:none;stroke-linecap:round}
+
+/* ---------- 首页 ---------- */
+.hero{
+  position:relative;overflow:hidden;border-radius:22px;padding:26px;color:#fff;
+  background:linear-gradient(130deg,#4f46e5 0%,#7c3aed 52%,#a855f7 100%);
+  box-shadow:var(--shadow-lg);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(600px 260px at 88% -30%,rgba(255,255,255,.28),transparent 60%),
+             radial-gradient(400px 220px at -10% 120%,rgba(255,255,255,.16),transparent 60%);
+}
+.hero-in{position:relative;z-index:1;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.hero h2{font-size:22px;margin-bottom:6px}
+.hero p{opacity:.9;font-size:14px;max-width:64ch}
+.hero-stats{display:flex;gap:22px;margin-top:18px;flex-wrap:wrap}
+.hero-stat b{display:block;font-size:22px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.hero-stat span{font-size:12px;opacity:.82}
+.hero-ring{flex:0 0 auto;margin-left:auto}
+
+.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.quick{
+  display:flex;gap:13px;align-items:flex-start;padding:17px;border-radius:var(--r);
+  background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.18s;text-align:left;width:100%;
+  box-shadow:var(--shadow);
+}
+.quick:hover{transform:translateY(-3px);border-color:var(--brand);box-shadow:var(--shadow-lg)}
+.quick-ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;background:var(--brand-soft);color:var(--brand)}
+.quick-ico svg{width:20px;height:20px}
+.quick b{display:block;font-size:15px;margin-bottom:2px}
+.quick span{font-size:12.5px;color:var(--tx-2);line-height:1.5}
+
+.today-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.today-cell{padding:15px;border-radius:var(--r-sm);background:var(--surface-2);border:1px solid var(--line-2)}
+.today-cell .lbl{font-size:12px;color:var(--tx-3);display:flex;align-items:center;gap:6px}
+.today-cell .val{font-size:22px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums}
+.today-cell .val small{font-size:13px;font-weight:600;color:var(--tx-3)}
+
+.plan-item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.plan-item:last-child{border-bottom:0}
+.plan-dot{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);flex:0 0 auto}
+.plan-dot svg{width:15px;height:15px}
+
+/* ---------- 背单词 ---------- */
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.mode-card{
+  padding:18px;border-radius:var(--r);background:var(--surface);border:2px solid var(--line);
+  cursor:pointer;transition:.18s;text-align:left;
+}
+.mode-card:hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.mode-card.on{border-color:var(--brand);background:var(--brand-soft)}
+.mode-card h4{font-size:15px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.mode-card p{font-size:12.5px;color:var(--tx-2);line-height:1.55}
+
+.field{margin-bottom:14px}
+.field > label{display:block;font-size:13px;font-weight:600;color:var(--tx-2);margin-bottom:6px}
+.input,.select,textarea.input{
+  width:100%;padding:10px 13px;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface);transition:.16s;font-size:14px;
+}
+.input:focus,.select:focus,textarea.input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 16%,transparent)}
+textarea.input{resize:vertical;line-height:1.75;min-height:120px}
+.select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b91a8' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:15px;padding-right:34px;cursor:pointer}
+
+.seg{display:inline-flex;padding:3px;background:var(--line-2);border-radius:11px;gap:2px;max-width:100%;min-width:0;overflow-x:auto}
+.seg button{
+  padding:7px 15px;border:0;background:transparent;border-radius:9px;cursor:pointer;
+  font-size:13px;font-weight:600;color:var(--tx-2);transition:.16s;flex:0 0 auto;white-space:nowrap;
+}
+.seg button.on{background:var(--surface);color:var(--brand);box-shadow:var(--shadow)}
+
+/* 卡片翻转 */
+.flash-stage{perspective:1600px;margin:0 auto;max-width:660px}
+.flash{
+  position:relative;width:100%;min-height:330px;transform-style:preserve-3d;
+  transition:transform .55s cubic-bezier(.4,.1,.2,1);cursor:pointer;
+}
+.flash.flip{transform:rotateY(180deg)}
+.flash-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:22px;background:var(--surface);border:1px solid var(--line);
+  box-shadow:var(--shadow-lg);padding:30px 26px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;gap:12px;overflow:auto;
+}
+.flash-back{transform:rotateY(180deg);background:var(--surface-2);align-items:stretch;text-align:left;justify-content:flex-start}
+.flash-word{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.15;font-family:Georgia,"Times New Roman",serif}
+.flash-phon{font-size:16px;color:var(--tx-3);font-family:var(--mono)}
+.flash-hint{font-size:12px;color:var(--tx-3);position:absolute;bottom:16px;left:0;right:0;text-align:center}
+.flash-def{font-size:19px;font-weight:600;line-height:1.5}
+.flash-ex{font-size:14px;color:var(--tx-2);line-height:1.7;border-left:3px solid var(--brand);padding-left:12px;margin-top:6px}
+.flash-ex i{display:block;font-style:normal;color:var(--tx-3);font-size:13px;margin-top:3px}
+.grade-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:660px;margin:18px auto 0}
+.grade{
+  padding:13px 8px;border-radius:13px;border:1.5px solid var(--line);background:var(--surface);
+  cursor:pointer;font-weight:700;font-size:14px;transition:.15s;display:flex;flex-direction:column;gap:2px;align-items:center;
+}
+.grade small{font-weight:500;font-size:11px;color:var(--tx-3)}
+.grade:hover{transform:translateY(-2px)}
+.grade-again:hover,.grade-again.on{border-color:var(--bad);color:var(--bad);background:var(--bad-soft)}
+.grade-hard:hover,.grade-hard.on{border-color:var(--warn);color:var(--warn);background:var(--warn-soft)}
+.grade-good:hover,.grade-good.on{border-color:var(--ok);color:var(--ok);background:var(--ok-soft)}
+
+.speak-btn{
+  width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);
+  display:grid;place-items:center;cursor:pointer;color:var(--brand);transition:.16s;padding:0;
+}
+.speak-btn:hover{background:var(--brand);color:#fff;border-color:var(--brand);transform:scale(1.06)}
+.speak-btn svg{width:19px;height:19px}
+.speak-btn.sm{width:30px;height:30px}
+.speak-btn.sm svg{width:14px;height:14px}
+
+/* 测验 */
+.quiz-q{font-size:28px;font-weight:800;text-align:center;margin:6px 0;font-family:Georgia,serif}
+.quiz-q.cn{font-size:22px;font-family:inherit}
+.opts{display:grid;gap:10px;max-width:660px;margin:18px auto 0}
+.opt{
+  display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:13px;
+  border:1.5px solid var(--line);background:var(--surface);cursor:pointer;transition:.15s;text-align:left;width:100%;
+  font-size:15px;
+}
+.opt:hover:not(:disabled){border-color:var(--brand);background:var(--brand-soft);transform:translateX(3px)}
+.opt .key{
+  width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:0 0 auto;
+  background:var(--line-2);font-size:12px;font-weight:700;color:var(--tx-2);
+}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .key{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .key{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.spell-input{
+  width:100%;max-width:660px;margin:16px auto 0;display:block;text-align:center;
+  font-size:24px;font-weight:700;letter-spacing:.06em;padding:14px;border-radius:14px;
+  border:2px solid var(--line);background:var(--surface);font-family:var(--mono);
+}
+.spell-input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 14%,transparent)}
+.spell-input.right{border-color:var(--ok);background:var(--ok-soft)}
+.spell-input.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.letters{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.letter-slot{
+  min-width:30px;height:38px;border-radius:8px;border:1.5px dashed var(--line);
+  display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:17px;background:var(--surface-2);
+}
+.letter-slot.fill{border-style:solid;border-color:var(--brand);color:var(--brand)}
+.feedback{
+  max-width:660px;margin:16px auto 0;padding:14px 16px;border-radius:13px;font-size:14px;line-height:1.7;
+  border:1px solid var(--line);background:var(--surface-2);
+}
+.feedback.good{border-color:var(--ok);background:var(--ok-soft)}
+.feedback.bad{border-color:var(--bad);background:var(--bad-soft)}
+
+/* 词表 */
+.word-table{width:100%;border-collapse:collapse}
+.word-table .sp-btn{width:32px;height:32px;border:0}
+.word-table .star-btn{width:28px;height:28px;border:0}
+.word-table th{text-align:left;font-size:12px;color:var(--tx-3);font-weight:600;padding:9px 12px;border-bottom:1px solid var(--line)}
+.word-table td{padding:10px 12px;border-bottom:1px solid var(--line-2);font-size:14px;vertical-align:middle}
+.word-table tr:hover td{background:var(--surface-2)}
+.word-table .w{font-weight:700;font-family:Georgia,serif;font-size:15px}
+.word-table .p{color:var(--tx-3);font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+
+/* ---------- 真题 ---------- */
+.paper-list{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.paper{
+  display:flex;gap:15px;align-items:center;padding:16px 18px;border-radius:var(--r);min-width:0;
+  background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.18s;box-shadow:var(--shadow);
+}
+.paper:hover{transform:translateY(-2px);border-color:var(--brand);box-shadow:var(--shadow-lg)}
+.paper-ico{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex:0 0 auto;
+  background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:12px;font-family:var(--mono);
+}
+.paper-ico.t-reading{background:#eef0ff;color:#4f46e5}
+.paper-ico.t-cloze{background:#e8f7f3;color:#059669}
+.paper-ico.t-matching{background:#fdf3e3;color:#d97706}
+.paper-ico.t-translation{background:#fdeef4;color:#db2777}
+.paper-ico.t-writing{background:#eef4fd;color:#2563eb}
+[data-theme=dark] .paper-ico.t-reading{background:#1e2140;color:#a5b4fc}
+[data-theme=dark] .paper-ico.t-cloze{background:#0f2a22;color:#6ee7b7}
+[data-theme=dark] .paper-ico.t-matching{background:#2a2113;color:#fcd34d}
+[data-theme=dark] .paper-ico.t-translation{background:#2a1522;color:#f9a8d4}
+[data-theme=dark] .paper-ico.t-writing{background:#12233d;color:#93c5fd}
+.paper-main{flex:1;min-width:0}
+.paper-main h4{font-size:15px;margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.paper-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--tx-3);align-items:center}
+.paper-score{flex:0 0 auto;text-align:right}
+.paper-score b{font-size:17px;font-weight:800;color:var(--ok)}
+
+.exam-bar{
+  position:sticky;top:var(--nav-h);z-index:30;background:color-mix(in srgb,var(--surface) 92%,transparent);
+  backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:var(--r);
+  padding:11px 16px;margin-bottom:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:var(--shadow);
+}
+.timer{font-family:var(--mono);font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px}
+.timer.warn{color:var(--warn)}
+.timer.over{color:var(--bad)}
+.timer svg{width:15px;height:15px}
+
+.exam-layout{display:grid;grid-template-columns:1fr 400px;gap:18px;align-items:start}
+.exam-passage{padding:22px 24px;font-size:15.5px;line-height:1.95;position:sticky;top:calc(var(--nav-h) + 74px);max-height:calc(100vh - var(--nav-h) - 100px);overflow:auto}
+.exam-passage p{margin-bottom:15px}
+.exam-passage p:last-child{margin-bottom:0}
+.para-tag{display:inline-block;font-weight:800;color:var(--brand);margin-right:8px;font-family:var(--mono)}
+.blank-sel{
+  display:inline-block;min-width:78px;margin:0 3px;padding:2px 6px;border-radius:7px;
+  border:1.5px solid var(--brand);background:var(--brand-soft);color:var(--brand);
+  font-weight:700;font-size:13.5px;cursor:pointer;vertical-align:baseline;
+}
+.blank-sel.empty{border-style:dashed;border-color:var(--line);background:transparent;color:var(--tx-3)}
+.blank-sel.right{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.blank-sel.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.bank-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:7px;margin-bottom:16px}
+.bank-item{
+  padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);
+  font-size:13px;display:flex;gap:7px;align-items:baseline;
+}
+.bank-item b{font-family:var(--mono);color:var(--brand);font-size:12px;flex:0 0 auto}
+.bank-item.used{opacity:.4;text-decoration:line-through}
+
+.q-card{padding:18px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);margin-bottom:12px;box-shadow:var(--shadow)}
+.q-head{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.q-no{
+  width:26px;height:26px;border-radius:8px;background:var(--brand-soft);color:var(--brand);
+  display:grid;place-items:center;font-size:12px;font-weight:800;flex:0 0 auto;margin-top:1px;
+}
+.q-stem{font-size:14.5px;line-height:1.7;font-weight:600}
+.q-opts{display:grid;gap:8px}
+.q-opt{
+  display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:11px;
+  border:1.5px solid var(--line);cursor:pointer;transition:.14s;font-size:14px;line-height:1.6;background:var(--surface);
+}
+.q-opt:hover{border-color:var(--brand);background:var(--brand-soft)}
+.q-opt .k{
+  width:22px;height:22px;border-radius:7px;background:var(--line-2);display:grid;place-items:center;
+  font-size:11px;font-weight:800;color:var(--tx-2);flex:0 0 auto;margin-top:1px;
+}
+.q-opt.on{border-color:var(--brand);background:var(--brand-soft)}
+.q-opt.on .k{background:var(--brand);color:#fff}
+.q-opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.q-opt.right .k{background:var(--ok);color:#fff}
+.q-opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.q-opt.wrong .k{background:var(--bad);color:#fff}
+.q-explain{margin-top:11px;padding:12px 14px;border-radius:11px;background:var(--surface-2);border-left:3px solid var(--brand);font-size:13.5px;line-height:1.75;color:var(--tx-2)}
+.q-explain b{color:var(--tx)}
+.q-flag{margin-left:auto;width:32px;height:32px}
+
+.sheet{display:flex;gap:6px;flex-wrap:wrap}
+.sheet-btn{
+  width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--surface);
+  cursor:pointer;font-size:13px;font-weight:700;color:var(--tx-2);transition:.14s;position:relative;padding:0;
+}
+.sheet-btn:hover{border-color:var(--brand);color:var(--brand)}
+.sheet-btn.done{background:var(--brand);border-color:var(--brand);color:#fff}
+.sheet-btn.flag::after{content:"";position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--warn)}
+
+/* 结果页 */
+.score-hero{text-align:center;padding:30px 20px}
+.score-big{font-size:56px;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.result-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin-top:20px}
+.rs-cell{padding:13px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line-2)}
+.rs-cell b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.rs-cell span{font-size:12px;color:var(--tx-3)}
+
+.ref-block{padding:16px;border-radius:13px;background:var(--surface-2);border:1px solid var(--line-2);line-height:1.9;font-size:14.5px}
+.ref-block + .ref-block{margin-top:12px}
+.check-list{display:grid;gap:8px}
+.check-item{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:11px;border:1px solid var(--line);cursor:pointer;transition:.14s;font-size:14px;line-height:1.6;background:var(--surface)}
+.check-item:hover{border-color:var(--brand)}
+.check-item.on{border-color:var(--ok);background:var(--ok-soft)}
+.check-box{width:19px;height:19px;border-radius:6px;border:1.5px solid var(--line);flex:0 0 auto;margin-top:2px;display:grid;place-items:center;transition:.14s;background:var(--surface)}
+.check-item.on .check-box{background:var(--ok);border-color:var(--ok)}
+.check-box svg{width:12px;height:12px;color:#fff;opacity:0}
+.check-item.on .check-box svg{opacity:1}
+
+/* ---------- 统计 ---------- */
+.heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(15px,1fr));gap:4px}
+.heat-cell{aspect-ratio:1;border-radius:4px;background:var(--line-2);position:relative;cursor:default}
+.heat-cell.l1{background:color-mix(in srgb,var(--brand) 25%,var(--line-2))}
+.heat-cell.l2{background:color-mix(in srgb,var(--brand) 48%,var(--line-2))}
+.heat-cell.l3{background:color-mix(in srgb,var(--brand) 72%,var(--line-2))}
+.heat-cell.l4{background:var(--brand)}
+.bar-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.bar-lbl{width:96px;font-size:13px;color:var(--tx-2);flex:0 0 auto}
+.bar-track{flex:1;height:9px;background:var(--line-2);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--brand-2));transition:width .6s}
+.bar-val{width:52px;text-align:right;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;flex:0 0 auto}
+
+.hist-item{display:flex;gap:13px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.hist-item:last-child{border-bottom:0}
+.hist-badge{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:14px;flex:0 0 auto;background:var(--brand-soft);color:var(--brand);font-variant-numeric:tabular-nums}
+
+/* ---------- 空状态 / 弹窗 / Toast ---------- */
+.empty{text-align:center;padding:52px 20px;color:var(--tx-3)}
+.empty-ico{width:64px;height:64px;margin:0 auto 14px;border-radius:20px;background:var(--line-2);display:grid;place-items:center;color:var(--tx-3)}
+.empty-ico svg{width:28px;height:28px}
+.empty h4{font-size:16px;color:var(--tx-2);margin-bottom:5px}
+
+.modal-mask{
+  position:fixed;inset:0;background:rgba(10,12,25,.55);backdrop-filter:blur(4px);
+  display:grid;place-items:center;z-index:100;padding:20px;animation:fade .18s;
+}
+.modal{
+  background:var(--surface);border-radius:20px;box-shadow:var(--shadow-lg);width:100%;max-width:460px;
+  max-height:86vh;overflow:auto;animation:pop .22s cubic-bezier(.34,1.4,.64,1);
+}
+.modal-head{padding:20px 22px 0;display:flex;align-items:flex-start;gap:12px}
+.modal-head h3{font-size:17px}
+.modal-body{padding:14px 22px}
+.modal-foot{padding:0 22px 20px;display:flex;gap:10px;justify-content:flex-end}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(8px)}}
+
+.toast-wrap{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{
+  padding:11px 18px;border-radius:99px;background:var(--tx);color:var(--bg);font-size:14px;font-weight:600;
+  box-shadow:var(--shadow-lg);animation:toastin .26s cubic-bezier(.34,1.4,.64,1);max-width:88vw;text-align:center;
+}
+.toast.ok{background:var(--ok);color:#fff}
+.toast.bad{background:var(--bad);color:#fff}
+@keyframes toastin{from{opacity:0;transform:translateY(14px) scale(.94)}}
+
+/* ---------- 移动端 ---------- */
+@media (max-width:900px){
+  .exam-layout{grid-template-columns:1fr}
+  .exam-passage{position:static;max-height:none}
+  .nav{display:none}
+  .view{padding:16px 14px 84px}
+  .tabbar{
+    display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;z-index:50;
+    background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:2px;
+  }
+  .tabbar a{
+    display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:11px;
+    font-size:10.5px;color:var(--tx-3);font-weight:600;transition:.14s;
+  }
+  .tabbar a svg{width:20px;height:20px}
+  .tabbar a.on{color:var(--brand);background:var(--brand-soft)}
+  .brand-txt small{display:none}
+  .hero{padding:20px;border-radius:18px}
+  .hero h2{font-size:19px}
+  .hero-ring{margin:4px auto 0}
+  .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .today-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flash-word{font-size:34px}
+  .flash{min-height:290px}
+  .flash-face{padding:24px 18px}
+  .page-head h1{font-size:21px}
+  .score-big{font-size:44px}
+  .exam-passage{padding:17px 15px;font-size:15px;line-height:1.9}
+  .word-table .ex-line{display:none}
+  .paper{padding:13px 14px;gap:11px}
+  .paper-ico{width:40px;height:40px;font-size:11px}
+}
+@media (max-width:600px){
+  .icon-btn{width:38px;height:38px}
+  .icon-btn svg{width:19px;height:19px}
+  .q-flag{width:38px;height:38px}
+  .sheet-btn{width:38px;height:38px;font-size:14px}
+  .seg button{padding:9px 14px}
+  .word-table{table-layout:fixed}
+  .word-table .ph-col,.word-table .due-col{display:none}
+  .word-table .act-col{width:46px}
+  .word-table .st-col{width:66px}
+  .word-table th,.word-table td{padding:9px 8px}
+  .word-table .w{font-size:14px}
+  .word-table .w-txt{display:block;margin-bottom:3px}
+  .word-table .def-col{font-size:13px;line-height:1.55}
+  .word-table .sp-btn{width:38px;height:38px}
+  .word-table .star-btn{width:32px;height:32px}
+  .paper-main h4{white-space:normal;font-size:14.5px;line-height:1.4}
+}
+@media (max-width:520px){
+  .grade-row{grid-template-columns:repeat(3,1fr);gap:7px}
+  .grade{padding:11px 4px;font-size:13px}
+  .today-row{grid-template-columns:repeat(2,1fr)}
+  .bar-lbl{width:74px;font-size:12px}
+}
+/* ---------- 滚动条（沿用站点配色） ---------- */
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 42%,var(--line)) transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--brand) 38%,var(--line));border-radius:99px;border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:var(--brand)}
+.seg::-webkit-scrollbar{height:5px}
+.seg::-webkit-scrollbar-thumb{border:0}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar" id="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="#/">
+        <span class="brand-mark">CET</span>
+        <span class="brand-txt"><b>学习站</b><small>四六级 · 单词与真题</small></span>
+      </a>
+      <nav class="nav" id="nav"></nav>
+      <div class="topbar-right">
+        <button class="icon-btn" id="btn-speak-test" title="测试发音" aria-label="测试发音"></button>
+        <button class="icon-btn" id="btn-theme" title="切换深色模式" aria-label="切换深色模式"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="view" id="view" tabindex="-1"></main>
+
+  <nav class="tabbar" id="tabbar"></nav>
+</div>
+
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+<div class="modal-root" id="modal-root"></div>
+<script>
+/* ==== data-words.js ==== */
+/* CET-4 / CET-6 核心词汇数据
+ * 字段顺序: [单词, 音标, 词性+释义, 级别(4|6), 例句, 例句译文]
+ * 可自行追加，或用「设置 → 导入词库」批量扩展。
+ */
+window.CET_WORDS = [
+["abandon","/əˈbændən/","v. 放弃；抛弃；遗弃",4,"They had to abandon the car in the heavy snow.","他们不得不把车丢在大雪里。"],
+["absorb","/əbˈzɔːb/","v. 吸收；使全神贯注",4,"Plants absorb carbon dioxide from the air.","植物从空气中吸收二氧化碳。"],
+["abstract","/ˈæbstrækt/","adj. 抽象的 n. 摘要",4,"Beauty is an abstract concept that is hard to define.","美是一个难以界定的抽象概念。"],
+["abundant","/əˈbʌndənt/","adj. 丰富的，充裕的",4,"The region has abundant natural resources.","这个地区自然资源丰富。"],
+["accelerate","/əkˈseləreɪt/","v. 加速；促进",4,"The government moved to accelerate economic reform.","政府着手加快经济改革。"],
+["access","/ˈækses/","n. 通道；机会 v. 访问，获取",4,"Students have free access to the online library.","学生可以免费使用在线图书馆。"],
+["accommodate","/əˈkɒmədeɪt/","v. 容纳；为…提供住宿",4,"The new hall can accommodate 800 people.","新大厅可容纳800人。"],
+["accompany","/əˈkʌmpəni/","v. 陪伴；伴随",4,"Children under twelve must be accompanied by an adult.","十二岁以下儿童须由成人陪同。"],
+["accomplish","/əˈkʌmplɪʃ/","v. 完成；实现",4,"She accomplished the task ahead of schedule.","她提前完成了任务。"],
+["accurate","/ˈækjərət/","adj. 准确的，精确的",4,"The report gives an accurate picture of the problem.","这份报告准确描述了该问题。"],
+["accuse","/əˈkjuːz/","v. 指责；控告",4,"He was accused of leaking the secret.","他被指泄露了机密。"],
+["achieve","/əˈtʃiːv/","v. 达到；实现；取得",4,"Only a few students achieved the top score.","只有少数学生取得了最高分。"],
+["acknowledge","/əkˈnɒlɪdʒ/","v. 承认；感谢；告知收到",4,"She acknowledged that she had made a mistake.","她承认自己犯了错误。"],
+["acquire","/əˈkwaɪə(r)/","v. 获得；学到（知识、习惯）",4,"Children acquire language at an amazing speed.","儿童以惊人的速度习得语言。"],
+["adapt","/əˈdæpt/","v. 适应；改编",4,"It took him a while to adapt to campus life.","他花了一段时间才适应校园生活。"],
+["adequate","/ˈædɪkwət/","adj. 足够的；适当的",4,"The room has adequate space for three desks.","这个房间放三张桌子空间足够。"],
+["adjust","/əˈdʒʌst/","v. 调整；适应",4,"You can adjust the height of the chair.","你可以调整椅子的高度。"],
+["administer","/ədˈmɪnɪstə(r)/","v. 管理；执行；给予",4,"A small team administers the whole programme.","一个小团队管理整个项目。"],
+["adolescent","/ˌædəˈlesnt/","n. 青少年 adj. 青春期的",4,"Many adolescents spend hours on their phones.","许多青少年每天花数小时玩手机。"],
+["adopt","/əˈdɒpt/","v. 采用；采纳；收养",4,"The company adopted a new marketing strategy.","公司采用了新的营销策略。"],
+["advance","/ədˈvɑːns/","v./n. 前进；进展；预付",4,"Recent advances in medicine have saved many lives.","医学上的最新进展挽救了许多生命。"],
+["advantage","/ədˈvɑːntɪdʒ/","n. 优势；有利条件",4,"One advantage of the plan is its low cost.","这个计划的一个优点是成本低。"],
+["adventure","/ədˈventʃə(r)/","n. 冒险；奇遇",4,"Their trip turned into a real adventure.","他们的旅行成了一次真正的冒险。"],
+["advertise","/ˈædvətaɪz/","v. 为…做广告；宣传",4,"Companies advertise heavily during the festival.","节日期间各公司大量投放广告。"],
+["advocate","/ˈædvəkeɪt/","v. 提倡，主张 n. 拥护者",4,"Experts advocate a balanced diet and regular exercise.","专家提倡均衡饮食和规律运动。"],
+["affect","/əˈfekt/","v. 影响；感动",4,"Lack of sleep can affect your memory.","睡眠不足会影响记忆力。"],
+["afford","/əˈfɔːd/","v. 负担得起；提供",4,"Few students can afford to live off campus.","很少有学生负担得起在校外住。"],
+["aggressive","/əˈɡresɪv/","adj. 好斗的；有进取心的",4,"He is too aggressive when he argues.","他争论时太过咄咄逼人。"],
+["allocate","/ˈæləkeɪt/","v. 分配，分派",4,"The school allocated more funds to the lab.","学校给实验室分配了更多资金。"],
+["alternative","/ɔːlˈtɜːnətɪv/","n. 替代方案 adj. 可供选择的",4,"Cycling is a green alternative to driving.","骑行是驾车的环保替代方式。"],
+["ambition","/æmˈbɪʃn/","n. 雄心；抱负；野心",4,"Her ambition is to become a surgeon.","她的抱负是成为一名外科医生。"],
+["analyze","/ˈænəlaɪz/","v. 分析，解析",4,"Scientists analyzed the data carefully.","科学家们仔细分析了这些数据。"],
+["annual","/ˈænjuəl/","adj. 每年的 n. 年刊，年报",4,"The annual fee is 200 yuan.","年费是200元。"],
+["anticipate","/ænˈtɪsɪpeɪt/","v. 预期；预料；预先考虑",4,"We anticipate a rise in prices next year.","我们预计明年物价会上涨。"],
+["anxious","/ˈæŋkʃəs/","adj. 焦虑的；渴望的",4,"Parents are anxious about the exam results.","家长们对考试结果感到焦虑。"],
+["apparent","/əˈpærənt/","adj. 显然的；表面上的",4,"It soon became apparent that he was right.","很快就明显看出他是对的。"],
+["appeal","/əˈpiːl/","v./n. 呼吁；吸引；上诉",4,"The idea appeals to young consumers.","这个想法吸引年轻消费者。"],
+["apply","/əˈplaɪ/","v. 申请；应用；适用",4,"She applied for a scholarship last month.","她上个月申请了一份奖学金。"],
+["appreciate","/əˈpriːʃieɪt/","v. 欣赏；感激；理解",4,"I really appreciate your timely help.","我非常感激你的及时帮助。"],
+["approach","/əˈprəʊtʃ/","v. 接近 n. 方法，途径",4,"We need a new approach to the problem.","我们需要用新方法解决这个问题。"],
+["appropriate","/əˈprəʊpriət/","adj. 适当的，恰当的",4,"Wear appropriate clothes for the interview.","面试要穿合适的衣服。"],
+["approve","/əˈpruːv/","v. 批准；赞成",4,"The plan was approved by the committee.","该计划获委员会批准。"],
+["argue","/ˈɑːɡjuː/","v. 争论；主张，认为",4,"Some experts argue that tests are unfair.","一些专家认为考试并不公平。"],
+["arise","/əˈraɪz/","v. 出现；产生；起身",4,"New problems arise as the project grows.","随着项目推进，新问题不断出现。"],
+["arrange","/əˈreɪndʒ/","v. 安排；整理；排列",4,"The library arranged a lecture for us.","图书馆为我们安排了一场讲座。"],
+["artificial","/ˌɑːtɪˈfɪʃl/","adj. 人造的；虚假的",4,"The flowers are artificial, not real.","这些花是人造的，不是真花。"],
+["assess","/əˈses/","v. 评估；估价",4,"Teachers assess students in many ways.","老师用多种方式评估学生。"],
+["assign","/əˈsaɪn/","v. 分配；指派；布置",4,"The teacher assigned us a short essay.","老师给我们布置了一篇短文。"],
+["assist","/əˈsɪst/","v. 帮助，协助",4,"Volunteers assisted the elderly residents.","志愿者协助了老年居民。"],
+["assume","/əˈsjuːm/","v. 假定；承担；呈现",4,"Don't assume that everyone agrees with you.","不要以为所有人都同意你。"],
+["attach","/əˈtætʃ/","v. 附上；贴上；使依恋",4,"Please attach a photo to the form.","请在表格上附一张照片。"],
+["attain","/əˈteɪn/","v. 达到；获得；实现",4,"Few people attain such a high level.","很少有人达到这样高的水平。"],
+["attitude","/ˈætɪtjuːd/","n. 态度；看法",4,"A positive attitude makes a big difference.","积极的态度会带来巨大差别。"],
+["attract","/əˈtrækt/","v. 吸引；引起",4,"The festival attracts thousands of visitors.","这个节日吸引了成千上万的游客。"],
+["authority","/ɔːˈθɒrəti/","n. 权威；当局；权限",4,"The local authority promised to act.","当地政府承诺采取行动。"],
+["available","/əˈveɪləbl/","adj. 可获得的；有空的",4,"Is the information available online?","这些信息在网上能查到吗？"],
+["average","/ˈævərɪdʒ/","adj. 平均的；普通的 n. 平均数",4,"The average score was 72.","平均分是72分。"],
+["avoid","/əˈvɔɪd/","v. 避免；躲开",4,"Try to avoid making the same mistake.","尽量避免犯同样的错误。"],
+["aware","/əˈweə(r)/","adj. 意识到的；知道的",4,"Most people are aware of the risk.","大多数人都意识到这个风险。"],
+["balance","/ˈbæləns/","n./v. 平衡；余额",4,"It is hard to balance study and hobbies.","很难在学习和爱好之间取得平衡。"],
+["barrier","/ˈbæriə(r)/","n. 障碍；屏障",4,"Language is a real barrier to communication.","语言确实是交流的障碍。"],
+["benefit","/ˈbenɪfɪt/","n. 利益，好处 v. 受益",4,"Regular exercise benefits both body and mind.","规律运动对身心都有益。"],
+["budget","/ˈbʌdʒɪt/","n. 预算 v. 编制预算",4,"We have a tight budget this term.","这学期我们预算紧张。"],
+["burden","/ˈbɜːdn/","n. 负担 v. 使负重",4,"Tuition fees are a heavy burden for some families.","学费对一些家庭是沉重的负担。"],
+["calculate","/ˈkælkjuleɪt/","v. 计算；估计",4,"Can you calculate the total cost?","你能算出总费用吗？"],
+["campaign","/kæmˈpeɪn/","n. 运动；战役；活动",4,"The city launched a campaign against littering.","该市发起了一场反对乱丢垃圾的运动。"],
+["candidate","/ˈkændɪdət/","n. 候选人；应试者",4,"There were five candidates for the post.","这个职位有五名候选人。"],
+["capacity","/kəˈpæsəti/","n. 容量；能力；身份",4,"The stadium has a capacity of 60,000.","这座体育场可容纳六万人。"],
+["challenge","/ˈtʃælɪndʒ/","n./v. 挑战；质疑",4,"Learning a language is a real challenge.","学一门语言确实是挑战。"],
+["characteristic","/ˌkærəktəˈrɪstɪk/","n. 特征 adj. 典型的",4,"Patience is a characteristic of good teachers.","耐心是好老师的特征。"],
+["circumstance","/ˈsɜːkəmstəns/","n. 环境；情况；境遇",4,"Under no circumstances should you give up.","无论如何你都不应该放弃。"],
+["claim","/kleɪm/","v./n. 声称；索取；索赔",4,"He claims to have seen the accident.","他声称自己目睹了事故。"],
+["clarify","/ˈklærəfaɪ/","v. 澄清；阐明",4,"Could you clarify what you mean?","你能说明一下你的意思吗？"],
+["classic","/ˈklæsɪk/","adj. 经典的；典型的 n. 名著",4,"This novel is a classic of modern literature.","这部小说是现代文学的经典之作。"],
+["client","/ˈklaɪənt/","n. 客户；委托人",4,"The lawyer met her client at noon.","律师中午会见了她的委托人。"],
+["climate","/ˈklaɪmət/","n. 气候；风气，氛围",4,"The climate here is mild all year round.","这里全年气候温和。"],
+["cognitive","/ˈkɒɡnətɪv/","adj. 认知的，认识的",4,"Reading improves cognitive ability.","阅读能提高认知能力。"],
+["collapse","/kəˈlæps/","v./n. 倒塌；崩溃；暴跌",4,"The old bridge collapsed last night.","那座旧桥昨晚塌了。"],
+["combine","/kəmˈbaɪn/","v. 结合；联合",4,"The course combines theory with practice.","这门课程把理论与实践结合起来。"],
+["comment","/ˈkɒment/","n./v. 评论，意见",4,"Readers left many comments online.","读者在网上留下了许多评论。"],
+["commit","/kəˈmɪt/","v. 犯（错误、罪行）；承诺；投入",4,"He committed himself to the project.","他全身心投入到这个项目中。"],
+["communicate","/kəˈmjuːnɪkeɪt/","v. 交流；传达；沟通",4,"We communicate mainly by email.","我们主要通过电子邮件交流。"],
+["community","/kəˈmjuːnəti/","n. 社区；社会；群体",4,"The whole community celebrated together.","整个社区一起庆祝。"],
+["compare","/kəmˈpeə(r)/","v. 比较；比作",4,"Compare the two pictures carefully.","仔细比较这两幅图。"],
+["compete","/kəmˈpiːt/","v. 竞争；比赛",4,"Ten teams competed for the prize.","十支队伍为奖项展开竞争。"],
+["complex","/ˈkɒmpleks/","adj. 复杂的 n. 综合体；情结",4,"The human brain is extremely complex.","人脑极其复杂。"],
+["concentrate","/ˈkɒnsntreɪt/","v. 集中；专心；浓缩",4,"I cannot concentrate with that noise.","那么吵我无法专心。"],
+["concept","/ˈkɒnsept/","n. 概念，观念",4,"The concept of time differs across cultures.","时间概念在不同文化中各不相同。"],
+["concern","/kənˈsɜːn/","n./v. 关心；担忧；涉及",4,"Air quality is a growing public concern.","空气质量是日益受关注的公共议题。"],
+["conclude","/kənˈkluːd/","v. 得出结论；结束；缔结",4,"The study concluded that sleep matters most.","研究得出的结论是睡眠最重要。"],
+["conduct","/kənˈdʌkt/","v. 进行；指挥；传导 n. 行为",4,"The team conducted a series of experiments.","团队进行了一系列实验。"],
+["confident","/ˈkɒnfɪdənt/","adj. 自信的；确信的",4,"She feels confident about the interview.","她对面试很有信心。"],
+["confirm","/kənˈfɜːm/","v. 确认；证实；批准",4,"Please confirm your booking by Friday.","请在周五前确认你的预订。"],
+["conflict","/ˈkɒnflɪkt/","n./v. 冲突；矛盾",4,"The two schedules conflict with each other.","两个日程相互冲突。"],
+["confuse","/kənˈfjuːz/","v. 使困惑；混淆",4,"The instructions confused everyone.","这些说明把大家都搞糊涂了。"],
+["connect","/kəˈnekt/","v. 连接；联系",4,"A new bridge connects the two towns.","一座新桥连接着两个城镇。"],
+["conscious","/ˈkɒnʃəs/","adj. 有意识的；察觉到的；清醒的",4,"She was conscious of being watched.","她察觉到有人在看她。"],
+["consequence","/ˈkɒnsɪkwəns/","n. 结果；后果；重要性",4,"He suffered the consequences of his choice.","他承受了自己选择的后果。"],
+["conservative","/kənˈsɜːvətɪv/","adj. 保守的 n. 保守派",4,"His views on education are quite conservative.","他的教育观点相当保守。"],
+["consider","/kənˈsɪdə(r)/","v. 考虑；认为；体谅",4,"We are considering studying abroad.","我们正在考虑出国留学。"],
+["consistent","/kənˈsɪstənt/","adj. 一致的；始终如一的",4,"His actions are not consistent with his words.","他的言行不一致。"],
+["constant","/ˈkɒnstənt/","adj. 不断的；恒定的 n. 常数",4,"The constant noise made her nervous.","持续不断的噪音让她烦躁。"],
+["construct","/kənˈstrʌkt/","v. 建造；构建；创立",4,"Workers constructed a new subway line.","工人们修建了一条新的地铁线。"],
+["consume","/kənˈsjuːm/","v. 消耗；消费；吃喝",4,"Air conditioners consume a lot of power.","空调消耗大量电力。"],
+["contact","/ˈkɒntækt/","n./v. 联系；接触",4,"Keep in contact with your tutor.","与你的导师保持联系。"],
+["contain","/kənˈteɪn/","v. 包含；容纳；控制",4,"The box contains old photographs.","盒子里装着旧照片。"],
+["contemporary","/kənˈtemprəri/","adj. 当代的；同时代的",4,"She studies contemporary Chinese art.","她研究中国当代艺术。"],
+["context","/ˈkɒntekst/","n. 上下文；背景，环境",4,"Guess the meaning of the word from context.","根据上下文猜这个词的意思。"],
+["contract","/ˈkɒntrækt/","n. 合同 v. 收缩；感染",4,"They signed a two-year contract.","他们签了一份两年期合同。"],
+["contrary","/ˈkɒntrəri/","adj. 相反的 n. 相反",4,"Contrary to expectations, the film failed.","与预期相反，这部电影失败了。"],
+["contribute","/kənˈtrɪbjuːt/","v. 贡献；促成；投稿",4,"Exercise contributes to better sleep.","运动有助于改善睡眠。"],
+["controversial","/ˌkɒntrəˈvɜːʃl/","adj. 有争议的",4,"The policy remains highly controversial.","这项政策仍然极具争议。"],
+["convenient","/kənˈviːniənt/","adj. 方便的；便利的",4,"Mobile payment makes shopping convenient.","移动支付让购物变得方便。"],
+["convention","/kənˈvenʃn/","n. 习俗；大会；公约",4,"She broke with convention and left home.","她打破常规离开了家。"],
+["convert","/kənˈvɜːt/","v. 转变；转换；使改变信仰",4,"They converted the garage into a studio.","他们把车库改成了工作室。"],
+["convince","/kənˈvɪns/","v. 使确信；说服",4,"Nothing could convince him to change.","没有什么能说服他改变。"],
+["cooperate","/kəʊˈɒpəreɪt/","v. 合作，协作",4,"The two schools agreed to cooperate.","两所学校同意合作。"],
+["creative","/kriˈeɪtɪv/","adj. 有创造力的；创造性的",4,"Children need creative activities.","儿童需要有创造性的活动。"],
+["crisis","/ˈkraɪsɪs/","n. 危机；关键时期",4,"The country faced an energy crisis.","这个国家面临能源危机。"],
+["critical","/ˈkrɪtɪkl/","adj. 批评的；关键的；危急的",4,"Feedback from users is critical to design.","用户反馈对设计至关重要。"],
+["crucial","/ˈkruːʃl/","adj. 至关重要的；决定性的",4,"Timing is crucial in this experiment.","时机在这个实验中至关重要。"],
+["culture","/ˈkʌltʃə(r)/","n. 文化；培养；栽培",4,"Language and culture are closely linked.","语言与文化紧密相连。"],
+["curious","/ˈkjʊəriəs/","adj. 好奇的；奇特的",4,"Children are curious about everything.","儿童对一切都很好奇。"],
+["current","/ˈkʌrənt/","adj. 当前的 n. 潮流；电流",4,"The current situation is quite stable.","当前形势相当稳定。"],
+["curriculum","/kəˈrɪkjələm/","n. 课程（体系）",4,"The school updated its curriculum last year.","学校去年更新了课程设置。"],
+["decline","/dɪˈklaɪn/","v./n. 下降；衰退；婉拒",4,"Sales declined sharply in winter.","冬季销售额急剧下降。"],
+["dedicate","/ˈdedɪkeɪt/","v. 致力于；献身；题献",4,"She dedicated her life to teaching.","她把一生献给了教育事业。"],
+["define","/dɪˈfaɪn/","v. 定义；界定；明确规定",4,"It is hard to define happiness.","幸福很难定义。"],
+["deliberate","/dɪˈlɪbərət/","adj. 故意的；深思熟虑的",4,"That was a deliberate insult.","那是故意的侮辱。"],
+["delicate","/ˈdelɪkət/","adj. 精致的；微妙的；脆弱的",4,"The issue requires delicate handling.","这个问题需要谨慎处理。"],
+["demonstrate","/ˈdemənstreɪt/","v. 证明；演示；游行示威",4,"The experiment demonstrated the theory.","这个实验证明了该理论。"],
+["deny","/dɪˈnaɪ/","v. 否认；拒绝给予",4,"He denied taking the money.","他否认拿了那笔钱。"],
+["depend","/dɪˈpend/","v. 依靠；取决于；信赖",4,"Success depends on hard work.","成功取决于努力。"],
+["deprive","/dɪˈpraɪv/","v. 剥夺；使丧失",4,"Noise deprived us of sleep.","噪音使我们无法入睡。"],
+["derive","/dɪˈraɪv/","v. 源于；获得；派生",4,"Many English words derive from Latin.","许多英语单词源于拉丁语。"],
+["describe","/dɪˈskraɪb/","v. 描述；形容",4,"Can you describe the man you saw?","你能描述一下你看到的那个人吗？"],
+["deserve","/dɪˈzɜːv/","v. 值得；应得",4,"Their hard work deserves recognition.","他们的努力值得认可。"],
+["design","/dɪˈzaɪn/","v./n. 设计；图案；意图",4,"She designed the app by herself.","这个应用是她自己设计的。"],
+["desire","/dɪˈzaɪə(r)/","n./v. 渴望；欲望",4,"He has a strong desire to succeed.","他有强烈的成功欲望。"],
+["desperate","/ˈdespərət/","adj. 绝望的；不顾一切的；极需要的",4,"They were desperate for clean water.","他们极其需要干净的水。"],
+["abolish","/əˈbɒlɪʃ/","v. 废除；取消",6,"Parliament voted to abolish the old tax.","议会投票废除了这项旧税。"],
+["absurd","/əbˈsɜːd/","adj. 荒谬的，可笑的",6,"It would be absurd to blame him alone.","只怪他一个人是荒谬的。"],
+["accumulate","/əˈkjuːmjəleɪt/","v. 积累；积聚",6,"Dust had accumulated on the shelves.","架子上积了灰尘。"],
+["acute","/əˈkjuːt/","adj. 严重的；敏锐的；急性的",6,"There is an acute shortage of nurses.","护士严重短缺。"],
+["adhere","/ədˈhɪə(r)/","v. 粘附；坚持，遵守",6,"All members must adhere to the rules.","所有成员都必须遵守规定。"],
+["adjacent","/əˈdʒeɪsnt/","adj. 邻近的，毗连的",6,"The hotel is adjacent to the station.","酒店毗邻车站。"],
+["aesthetic","/iːsˈθetɪk/","adj. 美学的；审美的",6,"The design has both aesthetic and practical value.","该设计兼具审美与实用价值。"],
+["aggravate","/ˈæɡrəveɪt/","v. 加重；恶化；激怒",6,"Stress can aggravate heart disease.","压力会加重心脏病。"],
+["alert","/əˈlɜːt/","adj. 警觉的 v. 使警觉 n. 警报",6,"Residents were alerted to the flood risk.","居民被提醒注意洪水风险。"],
+["allege","/əˈledʒ/","v. 宣称，断言（未经证实）",6,"The report alleges serious misconduct.","报告称存在严重不当行为。"],
+["alleviate","/əˈliːvieɪt/","v. 减轻，缓和",6,"New drugs can alleviate the pain.","新药可以减轻疼痛。"],
+["ambiguous","/æmˈbɪɡjuəs/","adj. 模棱两可的；含糊的",6,"His answer was deliberately ambiguous.","他的回答故意含糊其辞。"],
+["analogous","/əˈnæləɡəs/","adj. 类似的，可比拟的",6,"The heart is analogous to a pump.","心脏类似于一个泵。"],
+["anonymous","/əˈnɒnɪməs/","adj. 匿名的；无名的",6,"The donation came from an anonymous donor.","这笔捐款来自一位匿名捐赠者。"],
+["appease","/əˈpiːz/","v. 安抚；平息；缓和",6,"Nothing could appease the angry crowd.","没有什么能平息愤怒的人群。"],
+["apprehend","/ˌæprɪˈhend/","v. 逮捕；理解；忧虑",6,"Police apprehended the suspect at dawn.","警方在黎明时逮捕了嫌疑人。"],
+["arbitrary","/ˈɑːbɪtrəri/","adj. 任意的；专断的；随意的",6,"The decision seemed completely arbitrary.","这个决定似乎完全是随意的。"],
+["articulate","/ɑːˈtɪkjuleɪt/","v. 清晰表达 adj. 口齿清楚的",6,"She articulated her views with confidence.","她自信清晰地表达了观点。"],
+["ascend","/əˈsend/","v. 上升；攀登；晋升",6,"The balloon ascended slowly into the sky.","气球缓缓升上天空。"],
+["aspire","/əˈspaɪə(r)/","v. 渴望；立志，追求",6,"Many students aspire to study abroad.","许多学生渴望出国留学。"],
+["assert","/əˈsɜːt/","v. 断言；主张；维护",6,"He asserted his right to remain silent.","他主张自己有权保持沉默。"],
+["asset","/ˈæset/","n. 资产；有价值的人或物",6,"Experience is her greatest asset.","经验是她最大的财富。"],
+["assimilate","/əˈsɪməleɪt/","v. 吸收（知识）；同化；融入",6,"Immigrants gradually assimilate into society.","移民逐渐融入社会。"],
+["autonomous","/ɔːˈtɒnəməs/","adj. 自主的；自治的；自动的",6,"Autonomous vehicles are still being tested.","自动驾驶车辆仍在测试中。"],
+["aversion","/əˈvɜːʃn/","n. 厌恶，反感",6,"She has a deep aversion to public speaking.","她极其厌恶公开演讲。"],
+["bewilder","/bɪˈwɪldə(r)/","v. 使迷惑；使糊涂",6,"The complex rules bewildered new staff.","复杂的规则让新员工一头雾水。"],
+["bias","/ˈbaɪəs/","n. 偏见；偏差 v. 使有偏见",6,"The study tried to remove media bias.","这项研究试图消除媒体偏见。"],
+["bleak","/bliːk/","adj. 荒凉的；暗淡的；严酷的",6,"The future looks bleak for small shops.","小商店的前景看起来黯淡。"],
+["blunt","/blʌnt/","adj. 直率的；钝的 v. 削弱",6,"To be blunt, the plan will not work.","坦白说，这个计划行不通。"],
+["boom","/buːm/","n./v. 繁荣；激增；轰鸣",6,"The tourism industry is booming.","旅游业正在蓬勃发展。"],
+["breach","/briːtʃ/","n./v. 违反；破坏；缺口",6,"The company admitted a data breach.","公司承认发生了数据泄露。"],
+["bulk","/bʌlk/","n. 大部分；体积；大批",6,"The bulk of the work is already done.","大部分工作已经完成。"],
+["buoyant","/ˈbɔɪənt/","adj. 有浮力的；繁荣的；快乐的",6,"Housing prices remained buoyant.","房价依然坚挺。"],
+["calamity","/kəˈlæməti/","n. 灾难；不幸事件",6,"The earthquake was a national calamity.","这场地震是全国性的灾难。"],
+["candid","/ˈkændɪd/","adj. 坦率的，直言不讳的",6,"She gave a candid interview about failure.","她就失败做了一次坦率的采访。"],
+["capricious","/kəˈprɪʃəs/","adj. 反复无常的；任性的",6,"The weather here is capricious in spring.","这里春天的天气变幻无常。"],
+["catalyst","/ˈkætəlɪst/","n. 催化剂；促进因素",6,"The scandal was a catalyst for reform.","这场丑闻成了改革的催化剂。"],
+["cease","/siːs/","v. 停止，终止",6,"The factory ceased production in March.","这家工厂三月停产了。"],
+["censor","/ˈsensə(r)/","v. 审查；删剪 n. 审查员",6,"The film was censored before release.","这部电影在上映前被审查过。"],
+["chronic","/ˈkrɒnɪk/","adj. 慢性的；长期的；严重的",6,"Chronic stress harms your health.","长期压力有害健康。"],
+["cite","/saɪt/","v. 引用；举例；传唤",6,"Always cite your sources in essays.","写文章时务必注明出处。"],
+["coherent","/kəʊˈhɪərənt/","adj. 连贯的；条理清楚的",6,"He could not give a coherent answer.","他给不出一个条理清楚的回答。"],
+["coincide","/ˌkəʊɪnˈsaɪd/","v. 同时发生；一致；相符",6,"Our views on the issue coincide.","我们在这个问题上的看法一致。"],
+["collaborate","/kəˈlæbəreɪt/","v. 合作；协作；勾结",6,"The two labs collaborated on the study.","两个实验室合作进行了这项研究。"],
+["commemorate","/kəˈmeməreɪt/","v. 纪念；庆祝",6,"A statue commemorates the local hero.","一座雕像纪念这位本地英雄。"],
+["commence","/kəˈmens/","v. 开始，着手",6,"The ceremony will commence at nine.","典礼将于九点开始。"],
+["compassionate","/kəmˈpæʃənət/","adj. 有同情心的；怜悯的",6,"Nurses must be patient and compassionate.","护士必须有耐心且富有同情心。"],
+["compatible","/kəmˈpætəbl/","adj. 兼容的；合得来的",6,"The software is compatible with older systems.","该软件与旧系统兼容。"],
+["compile","/kəmˈpaɪl/","v. 编纂；汇编；编译",6,"She compiled a list of useful websites.","她汇编了一份实用网站清单。"],
+["complement","/ˈkɒmplɪment/","v./n. 补充；补足；补语",6,"Theory complements practical training.","理论是对实践培训的补充。"],
+["comply","/kəmˈplaɪ/","v. 遵从；服从；符合",6,"All factories must comply with safety rules.","所有工厂都必须遵守安全规定。"],
+["component","/kəmˈpəʊnənt/","n. 组成部分；元件 adj. 构成的",6,"Trust is a key component of friendship.","信任是友谊的关键组成部分。"],
+["comprehensive","/ˌkɒmprɪˈhensɪv/","adj. 全面的；综合的；广泛的",6,"The report offers a comprehensive review.","这份报告提供了全面的评述。"],
+["compress","/kəmˈpres/","v. 压缩；压紧；简述",6,"You can compress the files to save space.","你可以压缩文件以节省空间。"],
+["comprise","/kəmˈpraɪz/","v. 包含；由…组成；构成",6,"The committee comprises twelve members.","委员会由十二名成员组成。"],
+["concede","/kənˈsiːd/","v. 承认；让步；认输",6,"He conceded that he had been wrong.","他承认自己错了。"],
+["conceive","/kənˈsiːv/","v. 构想；想象；怀孕",6,"I cannot conceive of a better plan.","我想不出更好的计划。"],
+["consensus","/kənˈsensəs/","n. 共识；一致意见",6,"There is no consensus on this issue.","在这个问题上还没有共识。"],
+["consecutive","/kənˈsekjətɪv/","adj. 连续的，连贯的",6,"It rained for five consecutive days.","连续下了五天雨。"],
+["contemplate","/ˈkɒntəmpleɪt/","v. 沉思；考虑；打算",6,"She contemplated changing her major.","她考虑换专业。"],
+["contend","/kənˈtend/","v. 主张；声称；竞争",6,"Critics contend the data is flawed.","批评者主张这些数据有缺陷。"],
+["contradict","/ˌkɒntrəˈdɪkt/","v. 反驳；与…矛盾；抵触",6,"The new evidence contradicts his story.","新证据与他的说法矛盾。"],
+["converse","/kənˈvɜːs/","v. 谈话，交谈 n. 相反的事物",6,"They conversed quietly in the corner.","他们在角落里轻声交谈。"],
+["convey","/kənˈveɪ/","v. 传达；表达；运送",6,"Words cannot convey my gratitude.","言语无法表达我的感激。"],
+["corrupt","/kəˈrʌpt/","adj. 腐败的；堕落的 v. 腐蚀",6,"Corrupt officials were removed from office.","腐败官员被免职。"],
+["counteract","/ˌkaʊntərˈækt/","v. 抵消；对抗；中和",6,"Exercise can counteract the effects of sitting.","运动可以抵消久坐的影响。"],
+["courtesy","/ˈkɜːtəsi/","n. 礼貌；谦恭；好意",6,"He had the courtesy to open the door.","他有礼貌地开了门。"],
+["credible","/ˈkredəbl/","adj. 可信的；可靠的",6,"The witness gave a credible account.","证人提供了可信的陈述。"],
+["criterion","/kraɪˈtɪəriən/","n. 标准，准则（复 criteria）",6,"Quality is the main criterion for selection.","质量是选拔的主要标准。"],
+["cumulative","/ˈkjuːmjələtɪv/","adj. 累积的；渐增的",6,"The cumulative effect of stress is serious.","压力的累积效应很严重。"],
+["curb","/kɜːb/","v. 抑制；控制 n. 路缘",6,"New rules aim to curb online fraud.","新规旨在遏制网络诈骗。"],
+["cynical","/ˈsɪnɪkl/","adj. 愤世嫉俗的；怀疑的",6,"He became cynical about politics.","他对政治变得玩世不恭。"],
+["dampen","/ˈdæmpən/","v. 抑制；使扫兴；弄湿",6,"The bad news dampened our enthusiasm.","这个坏消息打击了我们的热情。"],
+["deceptive","/dɪˈseptɪv/","adj. 骗人的；靠不住的",6,"Appearances can be deceptive.","外表可能具有欺骗性。"],
+["deduce","/dɪˈdjuːs/","v. 推断；演绎",6,"From the data we deduced a clear trend.","从数据中我们推断出明显的趋势。"],
+["default","/dɪˈfɔːlt/","n./v. 违约；默认（值）；缺席",6,"If you do nothing, the default setting applies.","若不设置，将采用默认配置。"],
+["defer","/dɪˈfɜː(r)/","v. 推迟；遵从；服从",6,"They decided to defer the vote.","他们决定推迟投票。"],
+["deficiency","/dɪˈfɪʃnsi/","n. 缺乏；不足；缺陷",6,"Vitamin D deficiency is common in winter.","冬季维生素D缺乏很常见。"],
+["degrade","/dɪˈɡreɪd/","v. 降低；退化；降解",6,"Plastic degrades very slowly in soil.","塑料在土壤中降解非常缓慢。"],
+["delineate","/dɪˈlɪnieɪt/","v. 描绘；勾勒；阐明",6,"The essay delineates three main problems.","这篇文章阐明了三个主要问题。"],
+["demise","/dɪˈmaɪz/","n. 死亡；终结；崩溃",6,"The demise of the firm shocked the town.","这家公司的倒闭震惊了全镇。"],
+["denote","/dɪˈnəʊt/","v. 表示；意味着；指示",6,"A red light denotes danger.","红灯表示危险。"],
+["depict","/dɪˈpɪkt/","v. 描绘；描述",6,"The mural depicts village life in spring.","这幅壁画描绘了春天的乡村生活。"],
+["depreciate","/dɪˈpriːʃieɪt/","v. 贬值；轻视；折旧",6,"New cars depreciate quickly.","新车贬值很快。"],
+["deter","/dɪˈtɜː(r)/","v. 阻止；威慑；使打消念头",6,"High fines deter illegal parking.","高额罚款能遏制违章停车。"],
+["deteriorate","/dɪˈtɪəriəreɪt/","v. 恶化；变坏",6,"His health deteriorated rapidly.","他的健康状况迅速恶化。"],
+["deviate","/ˈdiːvieɪt/","v. 偏离；背离",6,"Do not deviate from the original plan.","不要偏离原计划。"],
+["devise","/dɪˈvaɪz/","v. 设计；发明；想出",6,"Engineers devised a cheaper cooling system.","工程师设计出一种更便宜的冷却系统。"],
+["devoid","/dɪˈvɔɪd/","adj. 缺乏的；全无的",6,"The speech was devoid of real ideas.","这篇讲话毫无真知灼见。"],
+["diagnose","/ˈdaɪəɡnəʊz/","v. 诊断；判断",6,"Doctors diagnosed a rare disease.","医生诊断出一种罕见疾病。"],
+["diffuse","/dɪˈfjuːz/","v. 扩散；传播 adj. 漫射的",6,"The scent diffused through the room.","香味在房间里弥漫开来。"],
+["diligent","/ˈdɪlɪdʒənt/","adj. 勤奋的，用功的",6,"She is a diligent and careful student.","她是个勤奋细致的学生。"],
+["diminish","/dɪˈmɪnɪʃ/","v. 减少；削弱；贬低",6,"His influence diminished over the years.","多年来他的影响力逐渐减弱。"],
+["disclose","/dɪsˈkləʊz/","v. 揭露；透露；公开",6,"The company refused to disclose details.","公司拒绝透露细节。"],
+["discreet","/dɪˈskriːt/","adj. 谨慎的；考虑周到的；不显眼的",6,"She made a discreet exit.","她不露声色地离开了。"],
+["disparity","/dɪˈspærəti/","n. 差距；不等；不同",6,"The income disparity keeps widening.","收入差距持续扩大。"],
+["dispel","/dɪˈspel/","v. 消除；驱散",6,"The evidence dispelled all doubts.","证据消除了所有疑虑。"],
+["disperse","/dɪˈspɜːs/","v. 分散；散开；散布",6,"The crowd dispersed after the concert.","音乐会结束后人群散去。"],
+["displace","/dɪsˈpleɪs/","v. 取代；迫使离开；移位",6,"Machines may displace some workers.","机器可能会取代一些工人。"],
+["disposition","/ˌdɪspəˈzɪʃn/","n. 性情；倾向；处置",6,"He has a cheerful disposition.","他性情开朗。"],
+["dissent","/dɪˈsent/","n./v. 异议；不同意",6,"Any dissent was quickly silenced.","任何异议都很快被压制。"],
+["dissipate","/ˈdɪsɪpeɪt/","v. 消散；驱散；挥霍",6,"The fog dissipated by midday.","雾气到中午就消散了。"],
+["distinguish","/dɪˈstɪŋɡwɪʃ/","v. 区分；辨别；使杰出",6,"Can you distinguish the twins?","你能分辨出这对双胞胎吗？"],
+["distort","/dɪˈstɔːt/","v. 扭曲；歪曲；使失真",6,"The media distorted his remarks.","媒体歪曲了他的言论。"],
+["diverge","/daɪˈvɜːdʒ/","v. 分歧；分叉；偏离",6,"Opinions diverge sharply on this topic.","在这个话题上意见严重分歧。"],
+["diverse","/daɪˈvɜːs/","adj. 多样的；不同的；多元的",6,"The city has a diverse population.","这座城市人口构成多元。"],
+["divert","/daɪˈvɜːt/","v. 转移；使转向；娱乐",6,"Traffic was diverted to a side road.","车流被引向一条支路。"],
+["doctrine","/ˈdɒktrɪn/","n. 教义；学说；主义",6,"The doctrine shaped national policy.","这一学说塑造了国家政策。"],
+["dominant","/ˈdɒmɪnənt/","adj. 占主导地位的；显性的",6,"English is the dominant language online.","英语是网络上的主导语言。"],
+["drastic","/ˈdræstɪk/","adj. 激烈的；严厉的；剧烈的",6,"Drastic measures were needed.","需要采取严厉措施。"],
+["dubious","/ˈdjuːbiəs/","adj. 可疑的；半信半疑的；靠不住的",6,"I remain dubious about his promise.","我对他的承诺仍持怀疑态度。"],
+["durable","/ˈdjʊərəbl/","adj. 耐用的；持久的",6,"These shoes are cheap but durable.","这双鞋便宜但耐穿。"],
+["dwindle","/ˈdwɪndl/","v. 减少；缩小；变少",6,"Supplies dwindled as winter came.","入冬后补给日渐减少。"],
+["elaborate","/ɪˈlæbərət/","adj. 精心制作的 v. 详述",6,"Could you elaborate on that point?","你能详细说明那一点吗？"],
+["elapse","/ɪˈlæps/","v. （时间）流逝，过去",6,"Ten years had elapsed since they met.","他们相识已过去十年。"],
+["elevate","/ˈelɪveɪt/","v. 提升；举起；提高",6,"Education can elevate social status.","教育可以提升社会地位。"],
+["elicit","/ɪˈlɪsɪt/","v. 引出；诱出；博得",6,"The question elicited a long debate.","这个问题引出了一场长时间的辩论。"],
+["eligible","/ˈelɪdʒəbl/","adj. 有资格的；符合条件的",6,"Only members are eligible to vote.","只有会员有资格投票。"],
+["eliminate","/ɪˈlɪmɪneɪt/","v. 消除；排除；淘汰",6,"We must eliminate all possible errors.","我们必须排除所有可能的错误。"],
+["eloquent","/ˈeləkwənt/","adj. 雄辩的；有说服力的",6,"She gave an eloquent speech.","她做了一场雄辩的演讲。"],
+["embed","/ɪmˈbed/","v. 嵌入；深植；内嵌",6,"These values are embedded in the culture.","这些价值观深植于文化之中。"],
+["emigrate","/ˈemɪɡreɪt/","v. 移居国外，移民",6,"His family emigrated to Canada in 1998.","他家1998年移民加拿大。"],
+["eminent","/ˈemɪnənt/","adj. 杰出的；著名的；卓越的",6,"An eminent scientist gave the lecture.","一位杰出科学家做了讲座。"],
+["empirical","/ɪmˈpɪrɪkl/","adj. 经验的；实证的；以观察为依据的",6,"The claim lacks empirical support.","这一说法缺乏实证支持。"],
+["enact","/ɪˈnækt/","v. 颁布；制定（法律）；扮演",6,"Congress enacted the bill in June.","国会于六月颁布了该法案。"],
+["encompass","/ɪnˈkʌmpəs/","v. 包含；涵盖；围绕",6,"The course encompasses many topics.","这门课程涵盖许多主题。"],
+["endorse","/ɪnˈdɔːs/","v. 支持；赞同；为…做宣传",6,"The committee endorsed the proposal.","委员会批准了这项提议。"],
+["endure","/ɪnˈdjʊə(r)/","v. 忍受；忍耐；持续",6,"They endured years of hardship.","他们忍受了多年的艰辛。"],
+["enforce","/ɪnˈfɔːs/","v. 执行；实施；强制",6,"Police will enforce the new rules.","警方将执行新规定。"],
+["enhance","/ɪnˈhɑːns/","v. 提高；增强；改善",6,"Reading aloud enhances your fluency.","朗读能提高你的流利度。"],
+["enlighten","/ɪnˈlaɪtn/","v. 启发；启蒙；阐明",6,"The documentary enlightened many viewers.","这部纪录片启发了许多观众。"],
+["enrich","/ɪnˈrɪtʃ/","v. 使丰富；充实；使富裕",6,"Travel enriches the mind.","旅行使心灵丰富。"],
+["ensue","/ɪnˈsjuː/","v. 接着发生；随之而来",6,"A heated debate ensued.","随后展开了一场激烈的辩论。"],
+["entail","/ɪnˈteɪl/","v. 需要；牵涉；使必要",6,"The job entails frequent travel.","这份工作需要经常出差。"],
+["entitle","/ɪnˈtaɪtl/","v. 使有权利；给…题名",6,"This ticket entitles you to a free meal.","这张票使你有权免费用餐。"],
+["envisage","/ɪnˈvɪzɪdʒ/","v. 设想；展望；想象",6,"Few envisaged such rapid change.","很少有人预想到如此迅速的变化。"]
+];
+
+/* ==== data-exams.js ==== */
+/* CET-4 / CET-6 真题风格题库
+ * 说明：以下为按四六级命题风格原创编写的练习材料（含逐题解析），
+ *       不含官方历年真题原文，可放心公开分发。
+ *       如需接入你已获授权的真题内容，用「设置 → 导入题库」按同一结构导入即可。
+ *
+ * 结构：
+ *  type: reading | cloze | matching | translation | writing
+ *  weight: 每题在 710 分制中所占百分比
+ */
+window.CET_EXAMS = [
+{
+  id: "c4-read-01",
+  level: 4,
+  type: "reading",
+  tag: "仔细阅读 · Section C",
+  title: "The Quiet Return of the Urban Bee",
+  weight: 2,
+  minutes: 9,
+  passage: `For most of human history, bees have belonged to the countryside. Yet over the past two decades, beehives have quietly appeared on the rooftops of offices, hotels and universities in cities across Europe and North America. What began as a fashionable hobby among a handful of environmentalists has grown into a movement that some city governments now actively encourage.
+
+The appeal is not difficult to understand. Urban bees often produce more honey per hive than their rural cousins, because cities offer a longer flowering season and a wider variety of plants. Parks, window boxes, railway embankments and roadside trees together create a surprisingly rich patchwork of food sources. In contrast, modern farmland frequently consists of a single crop stretching to the horizon, offering abundant food for a few weeks and almost nothing for the rest of the year.
+
+However, not everyone is pleased. Ecologists point out that honeybees are, in effect, domesticated livestock, and that placing too many hives in a small area may crowd out wild pollinators such as bumblebees and solitary bees, which are far more threatened. A rooftop hive is a charming image, they argue, but it does nothing to solve the deeper problem: the loss of meadows, hedgerows and pesticide-free land on which all pollinators depend.
+
+City planners have responded with a compromise. In several cities, would-be beekeepers must now register their hives, complete a short training course and agree to plant additional flowers. The aim, officials say, is not to discourage enthusiasm but to channel it. A resident who keeps bees is far more likely to notice disappearing butterflies, to object to the spraying of parks, and to vote for greener policies.
+
+Perhaps that is the real value of urban beekeeping. The honey is a bonus; the attention is the point.`,
+  questions: [
+    { id: "q1", stem: "46. What do we learn about urban beekeeping from the first paragraph?", options: [
+      "A) It has become a government-run industry.",
+      "B) It developed from a small hobby into a wider movement.",
+      "C) It was first practised by university researchers.",
+      "D) It has replaced traditional farming in Europe."
+    ], answer: 1, explain: "第一段末句 'What began as a fashionable hobby among a handful of environmentalists has grown into a movement' 直接对应 B。A 错在 'government-run'（政府只是鼓励）；C、D 原文无据。" },
+    { id: "q2", stem: "47. Why do urban bees often produce more honey than rural bees?", options: [
+      "A) They are better looked after by their owners.",
+      "B) They face fewer natural enemies in cities.",
+      "C) They enjoy a longer flowering season and more varied plants.",
+      "D) They are a more productive species of bee."
+    ], answer: 2, explain: "第二段指出城市 'offer a longer flowering season and a wider variety of plants'，即 C。B、D 属于原文未提及的推断；A 与产量无因果论述。" },
+    { id: "q3", stem: "48. What concern do ecologists raise about rooftop hives?", options: [
+      "A) They may harm the survival of wild pollinators.",
+      "B) They produce honey of poor quality.",
+      "C) They make buildings structurally unsafe.",
+      "D) They distract residents from deeper issues of housing."
+    ], answer: 0, explain: "第三段：过多蜂箱可能 'crowd out wild pollinators such as bumblebees and solitary bees'，即 A。B、C 原文未提；D 偷换概念（原文谈的是生态问题，非住房问题）。" },
+    { id: "q4", stem: "49. How have city planners dealt with the disagreement?", options: [
+      "A) By banning hives in crowded districts.",
+      "B) By requiring registration, training and extra planting.",
+      "C) By paying subsidies to wild-bee researchers.",
+      "D) By transferring all hives to the countryside."
+    ], answer: 1, explain: "第四段 'a compromise... must now register their hives, complete a short training course and agree to plant additional flowers'，对应 B。A、D 与 'not to discourage enthusiasm' 矛盾。" },
+    { id: "q5", stem: "50. What does the author suggest is the real value of urban beekeeping?", options: [
+      "A) The income it brings to city hotels.",
+      "B) The honey it supplies to local markets.",
+      "C) The public awareness of the environment it creates.",
+      "D) The scientific data it provides to ecologists."
+    ], answer: 2, explain: "末段 'The honey is a bonus; the attention is the point' 与前文 'more likely to notice disappearing butterflies... vote for greener policies' 共同指向 C。" }
+  ]
+},
+{
+  id: "c4-read-02",
+  level: 4,
+  type: "reading",
+  tag: "仔细阅读 · Section C",
+  title: "Notebooks, Screens and the Struggle to Remember",
+  weight: 2,
+  minutes: 9,
+  passage: `Ask a room full of university students how they take notes in lectures, and most will reach for a laptop. Typing is faster, the result is searchable, and the file can be shared with classmates in seconds. Yet a growing body of research suggests that this convenience comes at a cost.
+
+In one well-known study, students watched a short talk and then took notes either by hand or on a computer. When tested soon afterwards, the typists had recorded far more words, but they answered conceptual questions less well than those who wrote by hand. The explanation offered was simple: because typing is so quick, typists tend to copy the speaker almost word for word, without pausing to decide what matters. Handwriting is slow, and slowness forces selection. To write down only the key point, you must first understand it.
+
+Critics warn against reading too much into a single experiment. Later studies produced mixed results, and some found no significant difference at all. What does seem consistent, however, is that the danger lies less in the device itself than in how it is used. A laptop becomes a problem when it invites a student to transcribe passively, or to check messages during a difficult explanation.
+
+The practical advice for students is therefore less about abandoning technology than about changing habits. Close unnecessary tabs. Review and rewrite your notes within a day, since the act of reorganising them forces the same kind of thinking that handwriting produces naturally. Test yourself instead of rereading: rereading feels productive but leaves knowledge fragile, while attempting to recall it, even unsuccessfully, strengthens memory.
+
+None of this is comfortable. Learning that sticks usually involves a certain amount of effortful struggle, and the tools that make studying feel easy are not always the ones that make it work.`,
+  questions: [
+    { id: "q1", stem: "46. Why do most university students prefer taking notes on laptops?", options: [
+      "A) Laptops are cheaper than notebooks.",
+      "B) Typing is fast and the notes are easy to search and share.",
+      "C) Teachers require them to use digital devices.",
+      "D) Handwritten notes cannot be read later."
+    ], answer: 1, explain: "第一段列举 'Typing is faster, the result is searchable, and the file can be shared'，即 B。A、C、D 原文未提。" },
+    { id: "q2", stem: "47. What did the well-known study find about students who typed their notes?", options: [
+      "A) They wrote down more but understood less of the key ideas.",
+      "B) They remembered the talk better in every respect.",
+      "C) They copied less from the speaker than handwriters.",
+      "D) They answered factual questions far more poorly."
+    ], answer: 0, explain: "第二段：打字者 'recorded far more words, but they answered conceptual questions less well'，即 A。C 与原文相反；D 错在把'概念题'换成'事实题'。" },
+    { id: "q3", stem: "48. According to the passage, why is handwriting said to help understanding?", options: [
+      "A) It produces tidier notes for revision.",
+      "B) It is a more enjoyable activity than typing.",
+      "C) Its slowness forces students to select what matters.",
+      "D) It prevents students from taking too many notes."
+    ], answer: 2, explain: "第二段 'Handwriting is slow, and slowness forces selection'，即 C。D 偷换概念（手写笔记并不一定更少）。" },
+    { id: "q4", stem: "49. What do critics of the study argue?", options: [
+      "A) Laptops should be banned from lecture halls.",
+      "B) One experiment is not enough to draw firm conclusions.",
+      "C) Students should return to handwritten notes.",
+      "D) Later studies proved the original results correct."
+    ], answer: 1, explain: "第三段 'Critics warn against reading too much into a single experiment'，即 B。D 与 'mixed results' 矛盾；A、C 并非批评者的观点。" },
+    { id: "q5", stem: "50. Which of the following is recommended in the last two paragraphs?", options: [
+      "A) Rereading notes repeatedly before an exam.",
+      "B) Giving up laptops altogether.",
+      "C) Trying to recall information rather than simply rereading it.",
+      "D) Sharing notes with classmates immediately after a lecture."
+    ], answer: 2, explain: "第四段 'Test yourself instead of rereading... attempting to recall it... strengthens memory'，即 C。A 被原文明确否定；B 与 'less about abandoning technology' 矛盾。" }
+  ]
+},
+{
+  id: "c4-cloze-01",
+  level: 4,
+  type: "cloze",
+  tag: "选词填空 · Section A",
+  title: "The Rise of the Repair Café",
+  weight: 0.5,
+  minutes: 8,
+  bank: [
+    ["A","abandon"],["B","alternative"],["C","available"],["D","decline"],
+    ["E","deliberately"],["F","fix"],["G","furniture"],["H","gather"],
+    ["I","hesitate"],["J","knowledge"],["K","permanent"],["L","repair"],
+    ["M","sensitive"],["N","skill"],["O","volunteer"]
+  ],
+  passage: `In a community centre on the edge of the city, a dozen tables are set up every second Saturday morning. Retired electricians, university students and amateur enthusiasts sit side by side, waiting for neighbours to arrive with broken toasters, torn coats and wobbly chairs. This is a repair café, a meeting place where people bring damaged household items and, with a little help, learn to _1_ them themselves.
+
+The idea began in Amsterdam in 2009 and has since spread to thousands of locations worldwide. Its founders acted _2_ : they were responding to the plain observation that modern consumers throw away enormous quantities of goods that could easily be saved. When a product fails, most of us lack the tools, the _3_ or the confidence to open it up. Buying a replacement feels quicker, and so the broken item joins the rubbish.
+
+Repair cafés offer an _4_ . Volunteers give advice rather than simply doing the work, because the real goal is to pass on _5_ , not just to rescue one object. A visitor who leaves with a working lamp has also gained a small piece of practical competence, and is more likely to _6_ the next problem instead of avoiding it.
+
+Not everyone is convinced. Some economists point out that cheap, well-made replacements are already widely _7_ , and that spending a Saturday morning with a soldering iron is an inefficient use of time. Others worry that the movement romanticises poverty, treating as a hobby what many families are forced to do by necessity.
+
+The organisers do not _8_ to argue about economics. For them the value lies elsewhere: in the conversations across a table, in the refusal to accept that everything broken is _9_ , and in the quiet pleasure of holding something that works again because you helped to make it so. By noon a small crowd has begun to _10_ around the tables, and the room smells of solder and instant coffee.`,
+  questions: [
+    { id: "1", stem: "1", options: null, answer: 11, explain: "learn to ___ them themselves，空处需动词原形，宾语是 broken items。L) repair『修理』与全文主题 repair café 呼应，为最佳答案。F) fix 语义相近，但已在第 6 空使用，且 repair 更贴合『把损坏的东西修好』的语境。" },
+    { id: "2", stem: "2", options: null, answer: 4, explain: "Its founders acted ___ : they were responding to the plain observation...，需副词修饰 acted。E) deliberately『有意地、刻意地』表示创办者是有意识地针对这一现象采取行动，与后文冒号引出的解释一致。" },
+    { id: "3", stem: "3", options: null, answer: 13, explain: "lack the tools, the ___ or the confidence，三个并列名词，中间一项需为可缺少的能力。N) skill『技能』与 tools（工具）、confidence（信心）构成合理并列。J) knowledge 留给第 5 空的固定搭配 pass on knowledge。" },
+    { id: "4", stem: "4", options: null, answer: 1, explain: "offer an ___，冠词 an 提示需以元音音素开头的单数名词。B) alternative『替代方案』指修理咖啡馆提供了『买新的』之外的另一条路。" },
+    { id: "5", stem: "5", options: null, answer: 9, explain: "pass on ___，需不可数名词作宾语。pass on knowledge『传授知识』为固定搭配，与 give advice rather than simply doing the work 相呼应。选 J) knowledge。" },
+    { id: "6", stem: "6", options: null, answer: 5, explain: "more likely to ___ the next problem instead of avoiding it，需动词原形，与 problem 搭配且与 avoiding 形成反义对照。F) fix『解决、修理』最合适。L) repair 已用于第 1 空。" },
+    { id: "7", stem: "7", options: null, answer: 2, explain: "are already widely ___，系动词后需形容词作表语。C) available『可获得的』表示便宜的替代品随处可买，构成对修理运动的质疑。" },
+    { id: "8", stem: "8", options: null, answer: 8, explain: "do not ___ to argue about economics，需动词原形接不定式。I) hesitate『迟疑』，hesitate to do sth 为固定搭配。" },
+    { id: "9", stem: "9", options: null, answer: 10, explain: "the refusal to accept that everything broken is ___，需形容词作表语，与『坏了就扔』的默认假设相对。K) permanent『永久的』表示拒绝承认坏掉的东西就再也无法使用。" },
+    { id: "10", stem: "10", options: null, answer: 7, explain: "a small crowd has begun to ___ around the tables，需动词原形，主语是 crowd。H) gather『聚集』符合语境，与开头的 a dozen tables are set up 首尾呼应。" }
+  ]
+},
+{
+  id: "c4-match-01",
+  level: 4,
+  type: "matching",
+  tag: "长篇阅读 · Section B",
+  title: "Why Cities Are Planting Food, Not Just Flowers",
+  weight: 1,
+  minutes: 10,
+  note: "以下段落标记为 A–E。请为每个陈述选择对应段落。注意：一个段落可能被选中一次以上。",
+  paragraphs: [
+    ["A", "When the price of vegetables rose sharply three years ago, a group of residents in a run-down district decided to do something unexpected: they dug up an unused car park and planted potatoes. The harvest was small, but the effect on the neighbourhood was not. People who had lived for years without speaking began exchanging advice about soil and water. Local officials, initially suspicious, eventually supplied tools."],
+    ["B", "Urban agriculture now takes many forms. Rooftop greenhouses supply restaurants with salad leaves within hours of picking. School gardens teach children where food comes from. Allotments—small plots rented by the city to individuals—remain popular among older residents who remember growing food as a necessity rather than a leisure activity."],
+    ["C", "The environmental argument is often overstated, researchers caution. Growing food in a heated greenhouse in winter can use more energy than transporting it from a warmer region. City soil may also contain lead and other pollutants, which raises safety questions that enthusiastic gardeners sometimes prefer to ignore. Honest assessment, they say, requires measuring full costs rather than celebrating local production as an automatic good."],
+    ["D", "What survives such criticism is the social value. Studies of community gardens repeatedly find improvements in reported well-being, stronger ties between neighbours of different ages and backgrounds, and a greater sense of ownership over public space. For city planners working with tight budgets, these are outcomes that few other interventions deliver so cheaply."],
+    ["E", "Several cities have responded by writing food production into official plans. New housing developments in one northern city must set aside ground-floor space for growing; another has mapped every vacant public plot and published the list online so that residents can request one. The logic is practical: land is scarce and expensive, so opportunities must be protected before development removes them."]
+  ],
+  questions: [
+    { id: "s1", stem: "36. Some residents started growing food after vegetable prices went up sharply.", options: null, answer: "A", explain: "A 段首句 'When the price of vegetables rose sharply three years ago... they dug up an unused car park and planted potatoes' 完全对应。" },
+    { id: "s2", stem: "37. Researchers warn that locally grown food is not necessarily better for the environment.", options: null, answer: "C", explain: "C 段 'The environmental argument is often overstated... growing food in a heated greenhouse in winter can use more energy than transporting it' 对应。" },
+    { id: "s3", stem: "38. Community gardens have been shown to improve people's sense of well-being.", options: null, answer: "D", explain: "D 段 'Studies of community gardens repeatedly find improvements in reported well-being' 直接对应。" },
+    { id: "s4", stem: "39. One city has listed all empty public land online for residents to apply for.", options: null, answer: "E", explain: "E 段 'another has mapped every vacant public plot and published the list online so that residents can request one' 对应。" },
+    { id: "s5", stem: "40. Plots rented to individuals are especially popular with older city residents.", options: null, answer: "B", explain: "B 段 'Allotments—small plots rented by the city to individuals—remain popular among older residents' 对应。" }
+  ]
+},
+{
+  id: "c4-trans-01",
+  level: 4,
+  type: "translation",
+  tag: "段落翻译",
+  title: "共享单车与城市出行",
+  weight: 15,
+  minutes: 20,
+  prompt: `近年来，共享单车在中国城市中迅速普及。人们只需用手机扫描二维码，就可以骑车前往目的地，到达后把车停在路边供下一位使用者骑行。这种出行方式不仅价格便宜、使用方便，还有助于减少交通拥堵和空气污染。因此，越来越多的上班族选择在短途出行时使用共享单车。`,
+  reference: `In recent years, shared bicycles have spread rapidly in Chinese cities. People need only scan a QR code with their mobile phones to ride to their destination, and after arriving they can leave the bike by the roadside for the next user. This mode of travel is not only cheap and convenient but also helps to reduce traffic congestion and air pollution. As a result, an increasing number of commuters choose to use shared bicycles for short journeys.`,
+  points: [
+    "『近年来』译为 In recent years（注意用现在完成时 spread/have spread）",
+    "『迅速普及』译出 spread rapidly / become widely popular",
+    "『扫描二维码』译为 scan a QR code",
+    "『不仅…还有助于…』使用 not only... but also... 结构",
+    "『交通拥堵和空气污染』译为 traffic congestion and air pollution",
+    "『越来越多的上班族』译为 an increasing number of commuters / more and more office workers"
+  ],
+  tip: "翻译评分要点：① 译文准确达意（无重大误译、漏译）② 语法结构与用词恰当 ③ 行文连贯。避免逐字硬译，中文的流水句应先拆分主谓再重组。"
+},
+{
+  id: "c4-write-01",
+  level: 4,
+  type: "writing",
+  tag: "短文写作",
+  title: "The Importance of Managing Time in College",
+  weight: 15,
+  minutes: 30,
+  prompt: `Directions: For this part, you are allowed 30 minutes to write a short essay on the importance of managing time in college. You should write at least 120 words but no more than 180 words.`,
+  outline: [
+    "第一段：提出大学生活中时间管理的问题，并表明观点",
+    "第二段：说明时间管理的具体好处（学习效率、减少焦虑、兼顾社团与休息）",
+    "第三段：给出可行建议并总结"
+  ],
+  sample: `College life offers a freedom that few students have experienced before: no one tells you when to study, when to sleep or when to relax. Yet this very freedom is why time management matters so much.
+
+Students who plan their week tend to achieve more with less stress. Setting aside fixed hours for reading means assignments are finished before the deadline rather than the night before it, and the quality of the work improves accordingly. Just as important, a clear schedule protects time for exercise, clubs and sleep, which are easily sacrificed when everything is left to the last minute.
+
+The habit need not be complicated. Writing down three priorities each morning, keeping a simple weekly calendar, and reviewing progress every Sunday are enough for most people. In short, time is the one resource that every college student possesses in equal measure; what separates them is how deliberately they choose to spend it.`,
+  words: [120, 180],
+  checklist: [
+    "字数在 120–180 之间",
+    "三段结构完整：提出问题 → 论证好处 → 给出建议并总结",
+    "使用了连接词（Yet / Just as important / In short 等）",
+    "至少出现 2 个较高级表达（如 accordingly / be left to the last minute / in equal measure）",
+    "无明显主谓一致、时态或冠词错误"
+  ]
+},
+{
+  id: "c6-read-01",
+  level: 6,
+  type: "reading",
+  tag: "仔细阅读 · Section C",
+  title: "Automation and the Persistence of Ordinary Work",
+  weight: 2,
+  minutes: 9,
+  passage: `Predictions that machines will soon eliminate most human labour are not new. Each wave of technology has produced a comparable wave of alarm, and each time the alarm has proved at least partly misplaced: jobs disappeared, but others emerged, and total employment continued to rise. On this record, it is tempting to dismiss current anxieties about automation as another instance of a very old mistake.
+
+That dismissal would be premature. Earlier machines replaced muscle; the newest ones substitute for judgement. When a system can summarise a legal document, draft a report or diagnose a rash from a photograph, the tasks affected are no longer confined to the factory floor. They belong to the professions whose members were taught, quite reasonably, that education protected them from technological displacement.
+
+Still, the scale of the coming change is easily exaggerated. Most occupations are bundles of many different tasks, and automation typically consumes some of those tasks rather than the whole bundle. Where a portion of a job becomes cheap to perform, demand for the remaining portions often grows, because the service as a whole becomes more affordable. Radiologists, on this logic, may not vanish; instead, more scans get read, and the human expert concentrates on the ambiguous cases that software flags but cannot resolve.
+
+The genuine difficulty lies in distribution rather than in aggregate numbers. Even if employment levels hold up, the rewards may flow unevenly to those who own the systems or possess the scarce skills that complement them. Workers whose particular expertise has been automated face a painful transition, however healthy the economy appears in official statistics.
+
+Policy responses remain underdeveloped. Retraining programmes have a poor record when they are short, generic and disconnected from actual employers. What works better, the evidence suggests, is combining classroom instruction with paid work in a real setting, targeted at sectors where vacancies already exist.`,
+  questions: [
+    { id: "q1", stem: "46. What does the author say about earlier warnings of mass unemployment?", options: [
+      "A) They were entirely unfounded and can be ignored today.",
+      "B) They were partly wrong because new jobs appeared.",
+      "C) They were based on flawed economic statistics.",
+      "D) They came mainly from workers on the factory floor."
+    ], answer: 1, explain: "第一段 'each time the alarm has proved at least partly misplaced: jobs disappeared, but others emerged'，即 B。A 过于绝对，且与第二段 'That dismissal would be premature' 矛盾。" },
+    { id: "q2", stem: "47. How do the newest machines differ from earlier ones?", options: [
+      "A) They are far cheaper to operate.",
+      "B) They work faster than any human employee.",
+      "C) They replace judgement rather than physical effort.",
+      "D) They are used mainly in heavy industry."
+    ], answer: 2, explain: "第二段 'Earlier machines replaced muscle; the newest ones substitute for judgement'，即 C。B、D 原文未提；A 与题干比较维度不符。" },
+    { id: "q3", stem: "48. Why does the author think the scale of change may be exaggerated?", options: [
+      "A) Because most jobs consist of many tasks, only some of which get automated.",
+      "B) Because governments have banned the most disruptive systems.",
+      "C) Because professionals refuse to adopt new software.",
+      "D) Because machines still cannot read medical scans."
+    ], answer: 0, explain: "第三段 'Most occupations are bundles of many different tasks, and automation typically consumes some of those tasks rather than the whole bundle'，即 A。D 与原文相反（软件已可标记病例）。" },
+    { id: "q4", stem: "49. What is described as the genuine difficulty of automation?", options: [
+      "A) The fall in total employment numbers.",
+      "B) The unequal distribution of its benefits.",
+      "C) The shortage of classroom teachers.",
+      "D) The unreliability of official statistics."
+    ], answer: 1, explain: "第四段首句 'The genuine difficulty lies in distribution rather than in aggregate numbers'，即 B。A 被 'rather than in aggregate numbers' 明确排除。" },
+    { id: "q5", stem: "50. According to the last paragraph, which retraining approach works better?", options: [
+      "A) Short generic courses offered to everyone.",
+      "B) Online self-study without supervision.",
+      "C) Instruction combined with paid work in real settings.",
+      "D) Programmes designed solely by universities."
+    ], answer: 2, explain: "末段 'combining classroom instruction with paid work in a real setting, targeted at sectors where vacancies already exist'，即 C。A 正是原文批评的做法。" }
+  ]
+},
+{
+  id: "c6-read-02",
+  level: 6,
+  type: "reading",
+  tag: "仔细阅读 · Section C",
+  title: "Sleep, Memory and the Myth of the All-Nighter",
+  weight: 2,
+  minutes: 9,
+  passage: `University culture still harbours a curious admiration for the all-nighter. The student who stays awake until dawn, fuelled by coffee and determination, is treated as proof that effort can substitute for preparation. Neuroscience offers a less flattering picture.
+
+Memory does not settle into place at the moment of learning. After new information is acquired, it remains fragile, easily disrupted by whatever the brain encounters next. Consolidation—the process by which a temporary trace becomes a durable one—occurs substantially during sleep, and different stages appear to serve different functions. Slow-wave sleep is associated with the strengthening of declarative facts, while later, dream-rich stages seem to integrate that material with what is already known, producing the sudden insight students describe as "understanding it in the morning".
+
+Depriving oneself of sleep therefore attacks the very process that revision depends upon. Experiments in which participants learn a task and are then kept awake consistently show poorer recall than in matched groups allowed to sleep, even when the sleep-deprived group is given extra study time and stimulants. The effect is not confined to the night itself: a single poor night impairs attention the following day, which in turn degrades whatever one attempts to learn then.
+
+The implications for exam preparation are awkward but clear. Spreading study across several days and sleeping normally beats compressing it into one night, not marginally but substantially. The feeling of having covered the material is a poor guide to actually retaining it, and rereading notes at three in the morning generates that feeling efficiently while delivering little in return.
+
+None of this suggests that effort is irrelevant. It suggests that effort should be timed. A curriculum that ends classes at midnight and begins examinations at nine is asking students to fail in a particular, predictable and entirely preventable way.`,
+  questions: [
+    { id: "q1", stem: "46. What does the author imply about the all-nighter in university culture?", options: [
+      "A) It is a rational response to heavy workloads.",
+      "B) It is admired despite being counterproductive.",
+      "C) It has been banned by most universities.",
+      "D) It is more common among postgraduate students."
+    ], answer: 1, explain: "第一段：校园文化对通宵 'still harbours a curious admiration'，但 'Neuroscience offers a less flattering picture'，即 B。A 与作者立场相反。" },
+    { id: "q2", stem: "47. What do we learn about consolidation from the second paragraph?", options: [
+      "A) It happens immediately when information is first acquired.",
+      "B) It occurs mainly during sleep, with different stages serving different functions.",
+      "C) It depends almost entirely on caffeine intake.",
+      "D) It is stronger for facts than for insights in all cases."
+    ], answer: 1, explain: "第二段 'Consolidation... occurs substantially during sleep, and different stages appear to serve different functions'，即 B。A 与 'does not settle into place at the moment of learning' 矛盾。" },
+    { id: "q3", stem: "48. What did the experiments mentioned in paragraph three show?", options: [
+      "A) Extra study time fully compensated for lost sleep.",
+      "B) Stimulants restored recall to normal levels.",
+      "C) Sleep-deprived participants recalled less than those who slept.",
+      "D) Attention improved the day after a poor night."
+    ], answer: 2, explain: "第三段 'consistently show poorer recall than in matched groups allowed to sleep, even when... given extra study time and stimulants'，即 C。A、B、D 均与原文相反。" },
+    { id: "q4", stem: "49. Why does the author say the feeling of having covered the material is unreliable?", options: [
+      "A) Because rereading produces familiarity without durable retention.",
+      "B) Because students usually exaggerate how much they have studied.",
+      "C) Because exam questions never match the notes.",
+      "D) Because memory cannot be measured objectively."
+    ], answer: 0, explain: "第四段 'rereading notes at three in the morning generates that feeling efficiently while delivering little in return'，即 A。B、C、D 属于原文未涉及的推断。" },
+    { id: "q5", stem: "50. What is the author's main recommendation to students?", options: [
+      "A) Give up coffee and other stimulants.",
+      "B) Study less but sleep far longer.",
+      "C) Distribute study over several days and protect sleep.",
+      "D) Ask universities to cancel morning examinations."
+    ], answer: 2, explain: "第四段 'Spreading study across several days and sleeping normally beats compressing it into one night' 与末段 'effort should be timed'，即 C。D 曲解原文（作者批评的是课程安排，而非要求取消早考）。" }
+  ]
+},
+{
+  id: "c6-cloze-01",
+  level: 6,
+  type: "cloze",
+  tag: "选词填空 · Section A",
+  title: "The Economics of Attention",
+  weight: 0.5,
+  minutes: 8,
+  bank: [
+    ["A","accumulate"],["B","bias"],["C","compete"],["D","consequence"],
+    ["E","diminish"],["F","dominant"],["G","empirical"],["H","endure"],
+    ["I","explicit"],["J","inevitable"],["K","persuade"],["L","revenue"],
+    ["M","scarcity"],["N","subtle"],["O","withdraw"]
+  ],
+  passage: `Most of us describe the internet as free. We pay nothing for search, for maps, for the ability to post photographs and read what others have posted. Yet something is plainly being exchanged, and the terms of that exchange are rarely made _1_ .
+
+The business model behind much of the modern web is advertising, and advertising requires attention. Since human attention is finite while the supply of content is not, platforms must _2_ fiercely for it. Every design decision—the infinite scroll, the red notification badge, the video that starts playing before you ask it to—can be understood as a bid in that competition.
+
+Under this model, the user is not the customer but the product. A platform's _3_ rises with the length and frequency of visits, so the incentive is always to keep people online a little longer than they intended. The _4_ is measurable: average session times have grown steadily, and surveys consistently report that people spend more time online than they believe is good for them.
+
+Defenders argue that this arrangement is mutually beneficial. Users receive genuinely useful services at no monetary cost, and advertisers reach audiences more precisely than any previous medium allowed. Both claims have _5_ support. The question is not whether value is created but how it is divided, and whether a _6_ preference for engagement crowds out other values that are harder to measure.
+
+There is a further and more _7_ effect. Systems optimised for attention learn, over time, which material provokes the strongest reaction, and they distribute it accordingly. Anger travels faster than nuance. The _8_ that platforms introduce into public discussion was not designed by anyone in particular; it emerged from the logic of the model itself.
+
+Whether that logic can be changed remains to be seen. Those who try to _9_ us that attention markets can simply be regulated away misunderstand how deeply the incentives are embedded: some measure of self-discipline is _10_ , because regulation, better design and individual effort must all play a part. None of them will succeed, however, while we continue to describe as free a transaction whose price we have never bothered to calculate.`,
+  questions: [
+    { id: "1", stem: "1", options: null, answer: 8, explain: "'are rarely made ___'，需形容词作宾补。make sth explicit '使…明确'，与后文'交易条款很少被说清'呼应。选 I) explicit。" },
+    { id: "2", stem: "2", options: null, answer: 2, explain: "'platforms must ___ fiercely for it'，需动词原形与 for 搭配。compete for '争夺'。选 C) compete。" },
+    { id: "3", stem: "3", options: null, answer: 11, explain: "'A platform's ___ rises with...'，需名词。revenue '收入'，与广告商业模式直接相关。选 L) revenue。" },
+    { id: "4", stem: "4", options: null, answer: 3, explain: "'The ___ is measurable'，需名词，承接上文'让用户多停留'的结果。consequence '后果'。选 D) consequence。" },
+    { id: "5", stem: "5", options: null, answer: 6, explain: "'have ___ support'，需形容词修饰 support。empirical support '实证支持'，与 'Both claims' 需证据的语境契合。选 G) empirical。" },
+    { id: "6", stem: "6", options: null, answer: 5, explain: "'a ___ preference for engagement'，需形容词。dominant preference '占主导地位的偏好'。选 F) dominant。J) inevitable 语法可行但语义上修饰 'preference' 不如 dominant 准确。" },
+    { id: "7", stem: "7", options: null, answer: 13, explain: "'a further and more ___ effect'，需形容词，与后文'并非有人刻意设计'呼应，subtle '微妙而不易察觉的'。选 N) subtle。" },
+    { id: "8", stem: "8", options: null, answer: 1, explain: "'The ___ that platforms introduce into public discussion'，需名词作主语。bias '偏见'，与前文 'Anger travels faster than nuance' 对应。选 B) bias。" },
+    { id: "9", stem: "9", options: null, answer: 10, explain: "Those who try to ___ us that attention markets can simply be regulated away，try to ___ sb that... 需动词原形。K) persuade『说服』符合句意：试图说服我们相信注意力市场单靠监管就能解决的人，误解了激励机制的根深蒂固。" },
+    { id: "10", stem: "10", options: null, answer: 9, explain: "some measure of self-discipline is ___，系动词后需形容词作表语。J) inevitable『不可避免的』与后文 because regulation, better design and individual effort must all play a part 构成因果解释。M) scarcity 为名词，语法不符。" }
+  ]
+},
+{
+  id: "c6-trans-01",
+  level: 6,
+  type: "translation",
+  tag: "段落翻译",
+  title: "中国传统园林",
+  weight: 15,
+  minutes: 25,
+  prompt: `中国传统园林讲究“虽由人作，宛自天开”，追求人工建筑与自然景色的和谐统一。造园者常借山、水、花木与亭台楼阁的组合，在有限的空间里创造出层次丰富的景观。游人沿曲径前行，每转一处，眼前景象便随之改变，因而有“步移景异”之说。园林不仅是休憩之所，更寄托了古代文人对山水田园生活的向往。`,
+  reference: `Traditional Chinese gardens emphasise the principle that "though made by human hands, they should appear as if created by nature", pursuing a harmonious unity between man-made structures and natural scenery. Garden designers usually combine hills, water, plants and pavilions to create richly layered landscapes within a limited space. As visitors walk along winding paths, the scene before them changes at every turn, which gives rise to the saying that "the view shifts with every step". A garden is not merely a place of rest; it also embodies the longing of ancient scholars for an idyllic life among hills and fields.`,
+  points: [
+    "『讲究…追求…』译为 emphasise... pursuing...，注意分词作伴随状语",
+    "『虽由人作，宛自天开』采用引号直译并保留对比 though... as if...",
+    "『和谐统一』译为 harmonious unity",
+    "『亭台楼阁』概括为 pavilions（不必逐字列举）",
+    "『步移景异』译为 the view shifts with every step，并用 give rise to the saying that 引出",
+    "『不仅…更…』使用 not merely... but also... / it also embodies...",
+    "『寄托了…向往』译为 embodies/carries the longing of... for..."
+  ],
+  tip: "六级翻译重文化负载词的处理：成语与四字格宜意译，避免逐字堆砌；长句应先判断主干（谁—做什么），再用分词、定语从句或同位语附加修饰成分。"
+},
+{
+  id: "c6-write-01",
+  level: 6,
+  type: "writing",
+  tag: "短文写作",
+  title: "On the Value of Useless Knowledge",
+  weight: 15,
+  minutes: 30,
+  prompt: `Directions: For this part, you are allowed 30 minutes to write an essay commenting on the saying "Some of the most valuable knowledge appears to be of no immediate use." You should write at least 150 words but no more than 200 words.`,
+  outline: [
+    "第一段：引出观点——在功利视角下『无用』的知识常被轻视",
+    "第二段：论证其价值（长期回报、跨界迁移、塑造判断力与审美）",
+    "第三段：给出平衡的看法并总结"
+  ],
+  sample: `"Some of the most valuable knowledge appears to be of no immediate use." The claim sounds paradoxical in an age that measures education by starting salaries, yet history supports it more often than we admit.
+
+Useful knowledge is narrow by design: it answers a defined question and depreciates when the question changes. Knowledge that seems idle—philosophy, literature, ancient history, pure mathematics—behaves differently. It rarely solves a problem directly, but it changes the person who faces the problem. Reading widely teaches one to notice assumptions, to weigh evidence and to tolerate ambiguity; studying a discipline with no market value trains the mind to think in structures rather than in slogans. Many of the technologies that define our century grew out of research nobody could justify at the time.
+
+This is not an argument for neglecting practical skills. Employers are right to ask what a graduate can do. The point is rather that a curriculum built only on immediate usefulness produces people who can operate the present but cannot imagine what comes next. The most defensible education combines both: a craft to live by, and a body of apparently useless learning that determines how well one lives by it.`,
+  words: [150, 200],
+  checklist: [
+    "字数在 150–200 之间",
+    "开篇明确回应题干名言，不跑题",
+    "论证有层次：提出对立观点 → 分析 → 让步 → 结论",
+    "使用了较复杂句式（定语从句、分词结构、让步状语从句）",
+    "词汇丰富且准确（如 depreciate / idle / tolerate ambiguity / defensible）",
+    "无明显语法、拼写与标点错误"
+  ]
+}
+];
+
+/* ==== app.js ==== */
+/* ============ 核心：状态、存储、路由、通用 UI ============ */
+(function () {
+"use strict";
+
+/* ---------- 图标 ---------- */
+const P = {
+  home:'M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',
+  book:'M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5zM4 4.5v16',
+  paper:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5',
+  alert:'M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',
+  chart:'M3 3v18h18M8 17V9m5 8V5m5 12v-5',
+  gear:'M12 15.5A3.5 3.5 0 1 0 12 8.5a3.5 3.5 0 0 0 0 7zm7.4-3.5c0 .5-.1 1-.2 1.5l2 1.6-2 3.4-2.4-1a7.6 7.6 0 0 1-2.6 1.5L13.8 22h-3.6l-.4-2.5a7.6 7.6 0 0 1-2.6-1.5l-2.4 1-2-3.4 2-1.6a7.7 7.7 0 0 1 0-3l-2-1.6 2-3.4 2.4 1a7.6 7.6 0 0 1 2.6-1.5L10.2 3h3.6l.4 2.5c.9.3 1.8.8 2.6 1.5l2.4-1 2 3.4-2 1.6c.1.5.2 1 .2 1.5z',
+  volume:'M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14',
+  moon:'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z',
+  sun:'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2m0 18v2M4.2 4.2l1.4 1.4m12.8 12.8 1.4 1.4M1 12h2m18 0h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4',
+  flame:'M12 22c4 0 7-2.7 7-6.5 0-4.5-4-6-4-11.5-2 1.5-3 3.5-3 5.5-1-.5-2-2-2-4C7 7 5 10 5 15.5 5 19.3 8 22 12 22z',
+  target:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-4.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0-3.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z',
+  check:'m5 13 4 4L19 7',
+  x:'M18 6 6 18M6 6l12 12',
+  star:'m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.8l6.5-.9z',
+  clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.5 2',
+  play:'m6 3 14 9-14 9z',
+  refresh:'M21 12a9 9 0 1 1-3-6.7M21 4v5h-5',
+  right:'M9 6l6 6-6 6',
+  left:'m15 6-6 6 6 6',
+  upload:'M12 16V4m0 0L7 9m5-5 5 5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2',
+  download:'M12 4v12m0 0 5-5m-5 5-5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2',
+  trash:'M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6',
+  edit:'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',
+  flag:'M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7',
+  layers:'m12 2 9 5-9 5-9-5zM3 12l9 5 9-5M3 17l9 5 9-5',
+  zap:'M13 2 4 14h7l-1 8 9-12h-7z',
+  eye:'M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7zm11 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16v-5m0-3h.01',
+  pen:'M12 19l7-7-4-4-7 7v4zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18zM2 2l7.6 7.6M11 15a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  translate:'M4 5h11M9 3v2c0 4.4-2.2 8.4-5.6 10.8M6.5 9.5c.9 3 3.3 5.4 6.4 6.4M13 21l4.5-10L22 21m-7.5-3h6'
+};
+function svg(name, size) {
+  const d = P[name] || P.info;
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"' +
+    (size ? ' width="' + size + '" height="' + size + '"' : '') + '><path d="' + d + '"/></svg>';
+}
+window.ico = svg;
+window.svg = svg;
+
+/* ---------- 工具 ---------- */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+window.$ = $; window.$$ = $$;
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+window.esc = esc;
+
+function shuffle(a) {
+  const r = a.slice();
+  for (let i = r.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = r[i]; r[i] = r[j]; r[j] = t;
+  }
+  return r;
+}
+window.shuffle = shuffle;
+window.pick = (a, n) => shuffle(a).slice(0, n);
+window.rand = a => a[Math.floor(Math.random() * a.length)];
+window.clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+window.pct = (a, b) => (b ? Math.round(a / b * 100) : 0);
+
+function toast(msg, kind) {
+  const wrap = $('#toast-wrap');
+  const el = document.createElement('div');
+  el.className = 'toast' + (kind ? ' ' + kind : '');
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(10px)'; el.style.transition = '.25s'; }, 2000);
+  setTimeout(() => el.remove(), 2300);
+}
+window.toast = toast;
+
+function fmtSec(s) {
+  s = Math.max(0, Math.round(s));
+  const m = Math.floor(s / 60), r = s % 60;
+  return m + ':' + String(r).padStart(2, '0');
+}
+window.fmtSec = fmtSec;
+
+function modal(opts) {
+  const root = $('#modal-root');
+  root.innerHTML =
+    '<div class="modal-mask" data-mask>' +
+      '<div class="modal" role="dialog" aria-modal="true">' +
+        '<div class="modal-head"><div class="grow"><h3>' + esc(opts.title) + '</h3>' +
+          (opts.sub ? '<p class="small dim mt8" style="line-height:1.6">' + esc(opts.sub) + '</p>' : '') +
+        '</div><button class="icon-btn" data-close aria-label="关闭">' + svg('x') + '</button></div>' +
+        '<div class="modal-body">' + (opts.body || '') + '</div>' +
+        '<div class="modal-foot">' +
+          (opts.cancelText === null ? '' : '<button class="btn" data-close>' + esc(opts.cancelText || '取消') + '</button>') +
+          '<button class="btn ' + (opts.danger ? 'btn-bad' : 'btn-pri') + '" data-ok>' + esc(opts.okText || '确定') + '</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  const close = () => { root.innerHTML = ''; document.removeEventListener('keydown', onKey); };
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', onKey);
+  $$('[data-close],[data-mask]', root).forEach(el =>
+    el.addEventListener('click', e => { if (e.target === el || el.hasAttribute('data-close')) close(); }));
+  $('[data-ok]', root).addEventListener('click', () => { const keep = opts.onOk && opts.onOk(root); if (!keep) close(); });
+  const f = $('.input,textarea,.select', root); if (f && opts.focus !== false) setTimeout(() => f.focus(), 60);
+  return { close, root };
+}
+window.modal = modal;
+
+function ring(value, size, stroke, color, label) {
+  const r = (size - stroke) / 2, c = 2 * Math.PI * r, off = c * (1 - clamp(value, 0, 100) / 100);
+  return '<svg class="ring" width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '">' +
+    '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" stroke="rgba(255,255,255,.28)" stroke-width="' + stroke + '"/>' +
+    '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" stroke="' + (color || '#fff') + '" stroke-width="' + stroke + '"' +
+    ' stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 ' + size / 2 + ' ' + size / 2 + ')"/>' +
+    (label ? '<text x="50%" y="50%" dy=".35em" text-anchor="middle" fill="' + (color || '#fff') + '" font-size="' + Math.round(size * 0.26) + '" font-weight="800">' + label + '</text>' : '') +
+    '</svg>';
+}
+window.ring = ring;
+
+function ringDark(value, size, stroke, label) {
+  const r = (size - stroke) / 2, c = 2 * Math.PI * r, off = c * (1 - clamp(value, 0, 100) / 100);
+  return '<svg class="ring" width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '">' +
+    '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" stroke="var(--line-2)" stroke-width="' + stroke + '"/>' +
+    '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" stroke="url(#gRing)" stroke-width="' + stroke + '"' +
+    ' stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 ' + size / 2 + ' ' + size / 2 + ')"/>' +
+    (label ? '<text x="50%" y="50%" dy=".35em" text-anchor="middle" fill="var(--tx)" font-size="' + Math.round(size * 0.24) + '" font-weight="800">' + label + '</text>' : '') +
+    '<defs><linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--brand)"/><stop offset="1" stop-color="var(--brand-2)"/></linearGradient></defs>' +
+    '</svg>';
+}
+window.ringDark = ringDark;
+
+/* ---------- 数据 ---------- */
+const RAW = window.CET_WORDS || [];
+const WORDS = RAW.map((r, i) => ({ i, w: r[0], ph: r[1], def: r[2], lv: r[3], ex: r[4], excn: r[5] }));
+const BY_WORD = Object.create(null);
+WORDS.forEach(o => { BY_WORD[o.w.toLowerCase()] = o; });
+window.WORDS = WORDS; window.BY_WORD = BY_WORD;
+window.EXAMS = window.CET_EXAMS || [];
+window.examById = id => window.EXAMS.find(e => e.id === id);
+
+/* ---------- 状态存储 ---------- */
+const KEY = 'cet_study_v1';
+const DEF = {
+  settings: { level: 4, theme: 'light', dailyNew: 20, voice: 'en-GB', rate: 0.9, autoSpeak: true, quizSize: 15 },
+  ws: {},          // word -> {iv,due,reps,ease,lapses,stage,learned}
+  stars: {},       // word -> 1
+  days: {},        // 'YYYY-MM-DD' -> {nw,rv,ok,ng,ex,sec}
+  streak: { last: '', n: 0 },
+  exams: {},       // examId -> {best, tries:[{d,ok,tot,sec,score}]}
+  wrongQ: {},      // examId+'|'+qid -> {n, ts}
+  wrongW: {},      // word -> {n, ts}
+  drafts: {},      // examId -> {text, checks}
+  imported: { words: [], exams: [] }
+};
+let S = null;
+
+function migrate(o) {
+  const out = JSON.parse(JSON.stringify(DEF));
+  Object.keys(o || {}).forEach(k => {
+    if (k === 'settings') out.settings = Object.assign(out.settings, o.settings || {});
+    else if (out[k] && typeof out[k] === 'object' && !Array.isArray(out[k])) out[k] = Object.assign(out[k], o[k] || {});
+    else out[k] = o[k];
+  });
+  (o && o.imported && o.imported.exams || []).forEach(e => {
+    if (!window.EXAMS.some(x => x.id === e.id)) window.EXAMS.push(e);
+  });
+  (o && o.imported && o.imported.words || []).forEach(r => {
+    if (!BY_WORD[String(r[0]).toLowerCase()]) {
+      const o2 = { i: WORDS.length, w: r[0], ph: r[1] || '', def: r[2] || '', lv: r[3] || 4, ex: r[4] || '', excn: r[5] || '' };
+      WORDS.push(o2); BY_WORD[o2.w.toLowerCase()] = o2;
+    }
+  });
+  return out;
+}
+function load() {
+  try { S = migrate(JSON.parse(localStorage.getItem(KEY) || 'null')); }
+  catch (e) { S = migrate(null); }
+  return S;
+}
+let saveT = 0;
+function save() {
+  clearTimeout(saveT);
+  saveT = setTimeout(() => {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); }
+    catch (e) { toast('本地存储写入失败：' + e.message, 'bad'); }
+  }, 180);
+}
+window.S = () => S;
+window.save = save;
+
+function today() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+window.today = today;
+
+function day(key) {
+  key = key || today();
+  if (!S.days[key]) S.days[key] = { nw: 0, rv: 0, ok: 0, ng: 0, ex: 0, sec: 0 };
+  return S.days[key];
+}
+window.day = day;
+
+function touchStreak() {
+  const t = today();
+  if (S.streak.last === t) return;
+  const y = new Date(Date.now() - 864e5);
+  const ys = y.getFullYear() + '-' + String(y.getMonth() + 1).padStart(2, '0') + '-' + String(y.getDate()).padStart(2, '0');
+  S.streak.n = (S.streak.last === ys) ? S.streak.n + 1 : 1;
+  S.streak.last = t;
+  save();
+}
+window.touchStreak = touchStreak;
+
+/* ---------- 发音 ---------- */
+let voices = [];
+function loadVoices() { voices = (window.speechSynthesis && speechSynthesis.getVoices()) || []; }
+if (window.speechSynthesis) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function speak(text, opts) {
+  if (!window.speechSynthesis) { toast('当前浏览器不支持语音合成', 'bad'); return; }
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = S.settings.voice === 'en-US' ? 'en-US' : 'en-GB';
+    u.rate = (opts && opts.rate) || S.settings.rate || 0.9;
+    const v = voices.find(x => x.lang && x.lang.toLowerCase().startsWith(u.lang.toLowerCase().slice(0, 2)) &&
+      ((S.settings.voice === 'en-GB' && /en[-_]GB/i.test(x.lang)) || (S.settings.voice === 'en-US' && /en[-_]US/i.test(x.lang))));
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  } catch (e) { /* 忽略发音失败 */ }
+}
+window.speak = speak;
+
+/* ---------- 间隔重复 (SRS) ---------- */
+function ws(word) {
+  if (!S.ws[word]) S.ws[word] = { iv: 0, due: 0, reps: 0, ease: 2.5, lapses: 0, stage: 0, learned: 0 };
+  return S.ws[word];
+}
+window.ws = ws;
+
+/* g: 0 不认识  1 模糊  2 认识 */
+function gradeWord(word, g) {
+  const st = ws(word), now = Date.now();
+  if (!st.learned) { st.learned = now; day().nw++; } else day().rv++;
+  if (g === 0) {
+    st.reps = 0; st.stage = 0; st.lapses++;
+    st.ease = Math.max(1.3, st.ease - 0.2);
+    st.iv = 0; st.due = now + 6 * 60 * 1000;
+    day().ng++;
+  } else {
+    st.reps++;
+    if (g === 1) st.ease = Math.max(1.3, st.ease - 0.08);
+    else st.ease = Math.min(2.8, st.ease + 0.02);
+    if (st.reps === 1) st.iv = g === 1 ? 1 : 1;
+    else if (st.reps === 2) st.iv = g === 1 ? 2 : 4;
+    else st.iv = Math.max(1, Math.round(st.iv * (g === 1 ? 1.25 : st.ease)));
+    st.iv = Math.min(st.iv, 180);
+    st.stage = st.iv >= 21 ? 3 : st.iv >= 7 ? 2 : 1;
+    st.due = now + st.iv * 864e5;
+    day().ok++;
+  }
+  touchStreak(); save();
+  return st;
+}
+window.gradeWord = gradeWord;
+
+/* 词库筛选 */
+function pool(level) {
+  const lv = level || S.settings.level;
+  return lv === 0 ? WORDS : WORDS.filter(o => o.lv === lv);
+}
+window.pool = pool;
+
+function queue(level) {
+  const now = Date.now(), p = pool(level);
+  const due = [], fresh = [];
+  p.forEach(o => {
+    const st = S.ws[o.w];
+    if (!st || !st.learned) fresh.push(o);
+    else if (st.due <= now) due.push(o);
+  });
+  due.sort((a, b) => S.ws[a.w].due - S.ws[b.w].due);
+  const dn = S.settings.dailyNew;
+  const takeNew = fresh.slice(0, dn);
+  // 交错排列：每 3 个复习词插入 1 个新词
+  const out = []; let i = 0;
+  while (i < due.length || takeNew.length) {
+    for (let k = 0; k < 3 && i < due.length; k++) out.push(due[i++]);
+    if (takeNew.length) out.push(takeNew.shift());
+  }
+  while (i < due.length) out.push(due[i++]);
+  return out;
+}
+window.queue = queue;
+
+function vocabStat(level) {
+  const p = pool(level), now = Date.now();
+  let learned = 0, due = 0, fresh = 0, master = 0;
+  p.forEach(o => {
+    const st = S.ws[o.w];
+    if (!st || !st.learned) { fresh++; return; }
+    learned++;
+    if (st.due <= now) due++;
+    if (st.stage >= 3) master++;
+  });
+  return { total: p.length, learned, due, fresh, master, pctLearn: pct(learned, p.length), pctMaster: pct(master, p.length) };
+}
+window.vocabStat = vocabStat;
+
+/* ---------- 主题 ---------- */
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', S.settings.theme);
+  const b = $('#btn-theme');
+  if (b) b.innerHTML = svg(S.settings.theme === 'dark' ? 'sun' : 'moon');
+}
+window.applyTheme = applyTheme;
+
+/* ---------- 路由 ---------- */
+window.VIEWS = window.VIEWS || {};
+
+const ROUTES = [
+  [/^\/?$/, 'home', 'home'],
+  [/^\/vocab\/?$/, 'vocabSetup', 'vocab'],
+  [/^\/vocab\/cards$/, 'vocabCards', 'vocab'],
+  [/^\/vocab\/quiz$/, 'vocabQuiz', 'vocab'],
+  [/^\/vocab\/list$/, 'vocabList', 'vocab'],
+  [/^\/exam\/?$/, 'examList', 'exam'],
+  [/^\/exam\/run\/([\w.-]+)$/, 'examRun', 'exam'],
+  [/^\/exam\/result\/([\w.-]+)$/, 'examResult', 'exam'],
+  [/^\/wrong\/?$/, 'wrongBook', 'wrong'],
+  [/^\/stats\/?$/, 'stats', 'stats'],
+  [/^\/settings\/?$/, 'settings', 'settings']
+];
+const NAVS = [
+  { k: 'home', t: '首页', h: '#/', i: 'home' },
+  { k: 'vocab', t: '背单词', h: '#/vocab', i: 'book' },
+  { k: 'exam', t: '真题演练', h: '#/exam', i: 'paper' },
+  { k: 'wrong', t: '错题本', h: '#/wrong', i: 'alert' },
+  { k: 'stats', t: '统计', h: '#/stats', i: 'chart' }
+];
+window.NAVS = NAVS;
+
+function currentNav(key) {
+  $('#nav').innerHTML = NAVS.concat([{ k: 'settings', t: '设置', h: '#/settings', i: 'gear' }])
+    .map(n => '<a href="' + n.h + '" data-nav="' + n.k + '"' + (n.k === key ? ' class="on"' : '') + '>' + esc(n.t) + '</a>').join('');
+  $('#tabbar').innerHTML = NAVS
+    .map(n => '<a href="' + n.h + '" data-nav="' + n.k + '"' + (n.k === key ? ' class="on"' : '') + '>' + svg(n.i) + '<span>' + esc(n.t) + '</span></a>').join('');
+}
+
+function parseHash() {
+  let h = location.hash.replace(/^#/, '') || '/';
+  const qi = h.indexOf('?');
+  const q = {};
+  if (qi >= 0) { h.slice(qi + 1).split('&').forEach(kv => { const [a, b] = kv.split('='); q[decodeURIComponent(a)] = decodeURIComponent(b || ''); }); h = h.slice(0, qi); }
+  return { path: h, q };
+}
+
+let lastView = null;
+function route() {
+  const { path, q } = parseHash();
+  for (const [re, view, nav] of ROUTES) {
+    const m = path.match(re);
+    if (!m) continue;
+    const fn = window.VIEWS[view];
+    if (!fn) break;
+    if (lastView && lastView.destroy) { try { lastView.destroy(); } catch (e) {} }
+    currentNav(nav);
+    const ctx = { el: $('#view'), q, args: m.slice(1) };
+    lastView = fn(ctx) || null;
+    window.scrollTo(0, 0);
+    return;
+  }
+  $('#view').innerHTML = '<div class="empty"><div class="empty-ico">' + svg('info') + '</div><h4>页面不存在</h4><p class="small">请从上方导航重新进入。</p><a class="btn btn-pri mt16" href="#/">回到首页</a></div>';
+}
+window.route = route;
+window.go = h => { location.hash = h; };
+
+/* ---------- 首页 ---------- */
+window.VIEWS.home = function () {
+  const vs = vocabStat(), t = day();
+  const dueNow = vs.due;
+  const planNew = S.settings.dailyNew, planRev = vs.due;
+  const goalNew = Math.min(planNew, t.nw), goalRev = Math.min(planRev, t.rv);
+  const goalPct = pct(goalNew + goalRev, planNew + Math.max(planRev, 1));
+  const doneExams = Object.keys(S.exams).filter(k => (S.exams[k].tries || []).length).length;
+  const wrongCnt = Object.keys(S.wrongQ).length + Object.keys(S.wrongW).length;
+  const greet = (() => { const h = new Date().getHours(); return h < 6 ? '夜深了' : h < 11 ? '早上好' : h < 14 ? '中午好' : h < 18 ? '下午好' : '晚上好'; })();
+
+  $('#view').innerHTML =
+  '<div class="hero mb20"><div class="hero-in">' +
+    '<div class="grow" style="min-width:240px">' +
+      '<h2>' + greet + '，今天也要进步一点点</h2>' +
+      '<p>当前备考目标：<b>CET-' + (S.settings.level === 0 ? '4 + 6' : S.settings.level) + '</b> · 词库共 ' + vs.total + ' 词 · 已学 ' + vs.learned + ' 词 · 待复习 ' + dueNow + ' 词</p>' +
+      '<div class="hero-stats">' +
+        '<div class="hero-stat"><b>' + S.streak.n + '</b><span>连续打卡（天）</span></div>' +
+        '<div class="hero-stat"><b>' + vs.master + '</b><span>已熟练单词</span></div>' +
+        '<div class="hero-stat"><b>' + doneExams + '</b><span>已练套题</span></div>' +
+        '<div class="hero-stat"><b>' + wrongCnt + '</b><span>待攻克错题</span></div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="hero-ring">' + ring(goalPct, 108, 9, '#fff', goalPct + '%') +
+      '<div class="center tiny" style="opacity:.85;margin-top:6px">今日目标完成度</div></div>' +
+  '</div></div>' +
+
+  '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">' +
+    '<div class="card card-pad">' +
+      '<div class="spread mb16"><h3 style="font-size:16px">今日学习</h3><span class="tag tag-gray">' + today() + '</span></div>' +
+      '<div class="today-row">' +
+        '<div class="today-cell"><div class="lbl">' + svg('layers', 13) + ' 新学单词</div><div class="val">' + t.nw + ' <small>/ ' + planNew + '</small></div></div>' +
+        '<div class="today-cell"><div class="lbl">' + svg('refresh', 13) + ' 复习单词</div><div class="val">' + t.rv + '</div></div>' +
+        '<div class="today-cell"><div class="lbl">' + svg('check', 13) + ' 答对题数</div><div class="val">' + t.ok + '</div></div>' +
+        '<div class="today-cell"><div class="lbl">' + svg('clock', 13) + ' 学习时长</div><div class="val">' + Math.round(t.sec / 60) + ' <small>分钟</small></div></div>' +
+      '</div>' +
+      '<div class="mt16 progress"><i style="width:' + pct(t.nw, planNew) + '%"></i></div>' +
+      '<div class="tiny dim mt8">新词进度 ' + pct(t.nw, planNew) + '%（目标每日 ' + planNew + ' 个）</div>' +
+    '</div>' +
+
+    '<div class="card card-pad">' +
+      '<h3 style="font-size:16px" class="mb12">推荐开始</h3>' +
+      (dueNow > 0
+        ? '<div class="plan-item"><div class="plan-dot">' + svg('refresh') + '</div><div class="grow"><b class="small">有 ' + dueNow + ' 个单词到期复习</b><div class="tiny dim">按记忆曲线该复习了，先巩固再学新词</div></div><a class="btn btn-sm btn-pri" href="#/vocab/cards?src=due">去复习</a></div>'
+        : '<div class="plan-item"><div class="plan-dot">' + svg('check') + '</div><div class="grow"><b class="small">暂无到期复习的单词</b><div class="tiny dim">可以直接开始学习新词</div></div><a class="btn btn-sm" href="#/vocab/cards?src=new">学新词</a></div>') +
+      '<div class="plan-item"><div class="plan-dot">' + svg('paper') + '</div><div class="grow"><b class="small">CET-' + (S.settings.level || 4) + ' 真题演练</b><div class="tiny dim">阅读 / 选词填空 / 长篇匹配 / 翻译 / 写作</div></div><a class="btn btn-sm" href="#/exam">去刷题</a></div>' +
+      (wrongCnt > 0
+        ? '<div class="plan-item"><div class="plan-dot">' + svg('alert') + '</div><div class="grow"><b class="small">错题本有 ' + wrongCnt + ' 条记录</b><div class="tiny dim">错题反复练，才是提分最快的路径</div></div><a class="btn btn-sm" href="#/wrong">去攻克</a></div>'
+        : '') +
+      '<div class="plan-item"><div class="plan-dot">' + svg('zap') + '</div><div class="grow"><b class="small">快速测一测</b><div class="tiny dim">' + S.settings.quizSize + ' 题混合测验，检验记忆效果</div></div><a class="btn btn-sm" href="#/vocab/quiz">开始测验</a></div>' +
+    '</div>' +
+  '</div>' +
+
+  '<h3 style="font-size:17px;margin:24px 0 12px">功能入口</h3>' +
+  '<div class="quick-grid">' +
+    qcard('book', '#/vocab/cards', '背单词（卡片）', '翻卡记忆 + 间隔重复算法，自动安排复习时间') +
+    qcard('zap', '#/vocab/quiz', '单词测验', '英选中 / 中选英 / 听音 / 拼写，四种题型混合') +
+    qcard('grid', '#/vocab/list', '词表浏览', '查看完整词库、掌握状态，一键收藏生词') +
+    qcard('paper', '#/exam', '真题演练', '按题型限时作答，交卷后逐题精讲') +
+    qcard('alert', '#/wrong', '错题本', '错题与错词自动归档，支持重练') +
+    qcard('chart', '#/stats', '学习统计', '打卡热力图、掌握率、各题型正确率') +
+  '</div>';
+
+  function qcard(i, h, t, d) {
+    return '<a class="quick" href="' + h + '"><span class="quick-ico">' + svg(i) + '</span><span><b>' + esc(t) + '</b><span>' + esc(d) + '</span></span></a>';
+  }
+};
+
+/* ---------- 启动 ---------- */
+function boot() {
+  load();
+  applyTheme();
+  $('#btn-theme').addEventListener('click', () => {
+    S.settings.theme = S.settings.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(); save(); route();
+  });
+  $('#btn-speak-test').innerHTML = svg('volume');
+  $('#btn-speak-test').addEventListener('click', () => speak('Practice makes perfect.'));
+  window.addEventListener('hashchange', route);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#/"]');
+    if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); route(); }
+  });
+  route();
+  // 每日计时
+  setInterval(() => { if (document.visibilityState === 'visible') { day().sec += 5; save(); } }, 5000);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
+
+})();
+
+/* ==== vocab.js ==== */
+/* ============ 背单词模块 ============ */
+(function () {
+"use strict";
+const S = () => window.S();
+const { $, $$, esc, svg, toast, shuffle, pick, clamp, pct, pool, queue, vocabStat, gradeWord, ws, speak, save, modal } = window;
+
+const LV_TXT = { 4: 'CET-4 核心词', 6: 'CET-6 核心词', 0: 'CET-4 + CET-6 全部' };
+
+function statusOf(w) {
+  const st = S().ws[w];
+  if (!st || !st.learned) return { k: 'new', t: '未学', c: 'tag-gray' };
+  if (st.due <= Date.now()) return { k: 'due', t: '待复习', c: 'tag-warn' };
+  if (st.stage >= 3) return { k: 'master', t: '已熟练', c: 'tag-ok' };
+  return { k: 'learn', t: '学习中', c: '' };
+}
+function ivTxt(st) {
+  if (!st || !st.iv) return '—';
+  return st.iv >= 30 ? Math.round(st.iv / 30) + ' 个月' : st.iv + ' 天';
+}
+
+/* ---------------- 学习入口设置 ---------------- */
+window.VIEWS.vocabSetup = function () {
+  const st = S();
+  const vs4 = vocabStat(4), vs6 = vocabStat(6);
+  $('#view').innerHTML =
+  '<div class="page-head"><h1>背单词</h1><div class="sub">基于间隔重复（SRS）安排复习，越熟的词出现得越少，生词反复出现直到记住。</div></div>' +
+
+  '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">' +
+    '<div class="card card-pad">' +
+      '<h3 style="font-size:16px" class="mb16">1. 选择词库</h3>' +
+      '<div class="seg" style="width:100%" id="seg-level">' +
+        segBtn(4, 'CET-4', 'CET-4 核心词 ' + vs4.total) +
+        segBtn(6, 'CET-6', 'CET-6 核心词 ' + vs6.total) +
+        segBtn(0, '全部', '全部词库 ' + (vs4.total + vs6.total)) +
+      '</div>' +
+      '<div class="mt16 today-row" style="grid-template-columns:1fr 1fr">' +
+        cell('已学 / 总数', cur().learned + ' / ' + cur().total, pct(cur().learned, cur().total) + '%') +
+        cell('待复习', cur().due, cur().due ? '今天该复习了' : '暂无到期') +
+      '</div>' +
+      '<div class="mt16 progress"><i style="width:' + cur().pctLearn + '%"></i></div>' +
+      '<div class="tiny dim mt8">已熟练（间隔≥21天）：' + cur().master + ' 词 · 掌握率 ' + cur().pctMaster + '%</div>' +
+    '</div>' +
+
+    '<div class="card card-pad">' +
+      '<h3 style="font-size:16px" class="mb16">2. 每日计划</h3>' +
+      '<div class="field"><label>每日新学单词数：<b id="dn-val">' + st.settings.dailyNew + '</b> 个</label>' +
+        '<input type="range" id="dn" min="5" max="80" step="5" value="' + st.settings.dailyNew + '" class="input" style="padding:4px 0"></div>' +
+      '<div class="field"><label>测验题量：<b id="qs-val">' + st.settings.quizSize + '</b> 题</label>' +
+        '<input type="range" id="qs" min="5" max="50" step="5" value="' + st.settings.quizSize + '" class="input" style="padding:4px 0"></div>' +
+      '<div class="tiny dim">复习量由算法自动决定，不需要手动设置。按当前进度，今日需要复习 <b>' + cur().due + '</b> 个词。</div>' +
+    '</div>' +
+  '</div>' +
+
+  '<h3 style="font-size:17px;margin:24px 0 12px">3. 选择学习方式</h3>' +
+  '<div class="mode-grid">' +
+    modeCard('book', '#/vocab/cards', '卡片记忆', '看词回忆释义，翻面对答案，按「认识 / 模糊 / 不认识」自评。系统据此安排下次复习时间。', 'btn-pri') +
+    modeCard('zap', '#/vocab/quiz', '混合测验', '英选中、中选英、听音辨词、看释义拼写四种题型随机出题，检验真实记忆效果。') +
+    modeCard('grid', '#/vocab/list', '词表浏览', '按掌握状态筛选、搜索单词、收藏生词，随时听发音看例句。') +
+    modeCard('star', '#/vocab/list?filter=star', '生词本', '收藏的难词集中训练，' + Object.keys(st.stars).length + ' 个已收藏。') +
+  '</div>' +
+
+  '<div class="card card-pad mt20">' +
+    '<div class="spread row-wrap"><div><b style="font-size:15px">快捷键提示</b><div class="tiny dim mt8">卡片模式：<span class="mono">空格</span> 翻面 · <span class="mono">1</span> 不认识 · <span class="mono">2</span> 模糊 · <span class="mono">3</span> 认识 &nbsp;|&nbsp; 测验模式：<span class="mono">A/B/C/D</span> 或 <span class="mono">1-4</span> 选择 · <span class="mono">回车</span> 下一题</div></div></div>' +
+  '</div>';
+
+  function segBtn(v, t, sub) {
+    return '<button data-lv="' + v + '" class="' + (st.settings.level === v ? 'on' : '') + '" style="flex:1;display:flex;flex-direction:column;gap:1px;padding:9px 8px">' +
+      '<span>' + t + '</span><span style="font-size:10.5px;font-weight:500;opacity:.72">' + sub + '</span></button>';
+  }
+  function cell(l, v, s) {
+    return '<div class="today-cell"><div class="lbl">' + esc(l) + '</div><div class="val">' + v + '</div><div class="tiny dim">' + esc(s) + '</div></div>';
+  }
+  function modeCard(i, h, t, d, cls) {
+    return '<a class="mode-card" href="' + h + '"><h4><span class="quick-ico" style="width:32px;height:32px;border-radius:10px">' + svg(i) + '</span>' + esc(t) + '</h4><p>' + esc(d) + '</p></a>';
+  }
+  function cur() { return vocabStat(st.settings.level); }
+
+  $$('#seg-level button').forEach(b => b.addEventListener('click', () => {
+    st.settings.level = Number(b.dataset.lv); save(); window.route();
+    toast('已切换到 ' + LV_TXT[st.settings.level]);
+  }));
+  const dn = $('#dn'), qs = $('#qs');
+  dn.addEventListener('input', () => { $('#dn-val').textContent = dn.value; });
+  dn.addEventListener('change', () => { st.settings.dailyNew = Number(dn.value); save(); });
+  qs.addEventListener('input', () => { $('#qs-val').textContent = qs.value; });
+  qs.addEventListener('change', () => { st.settings.quizSize = Number(qs.value); save(); });
+};
+
+/* ---------------- 卡片记忆 ---------------- */
+window.VIEWS.vocabCards = function (ctx) {
+  const src = ctx.q.src || 'auto';
+  const st = S();
+  let list = buildList(src);
+  if (!list.length) {
+    $('#view').innerHTML =
+      '<div class="empty"><div class="empty-ico">' + svg('check') + '</div>' +
+      '<h4>' + (src === 'due' ? '太棒了，没有需要复习的单词' : src === 'star' ? '生词本还是空的' : '这个词库已全部学完') + '</h4>' +
+      '<p class="small">' + (src === 'star' ? '去词表里点星星收藏难词吧。' : '可以开始学习新的单词，或去做一套真题。') + '</p>' +
+      '<div class="row-wrap mt16" style="justify-content:center"><a class="btn btn-pri" href="#/vocab/cards?src=all">学新词</a>' +
+      '<a class="btn" href="#/vocab/quiz">去测验</a><a class="btn" href="#/">回首页</a></div></div>';
+    return;
+  }
+
+  let idx = 0, flipped = false, retries = {}, stat = { good: 0, hard: 0, bad: 0 }, t0 = Date.now();
+
+  $('#view').innerHTML =
+  '<div class="exam-bar">' +
+    '<a class="btn btn-sm" href="#/vocab">' + svg('left') + ' 返回</a>' +
+    '<div class="grow"><div class="progress thin"><i id="card-prog" style="width:0%"></i></div></div>' +
+    '<div class="tiny dim" id="card-cnt"></div>' +
+    '<div class="tag tag-gray" id="card-src"></div>' +
+  '</div>' +
+  '<div class="flash-stage"><div class="flash" id="flash">' +
+    '<div class="flash-face" id="face-front"></div>' +
+    '<div class="flash-face flash-back" id="face-back"></div>' +
+  '</div></div>' +
+  '<div class="grade-row hide" id="grades">' +
+    '<button class="grade grade-again" data-g="0">不认识<small>10 分钟后重来</small></button>' +
+    '<button class="grade grade-hard" data-g="1">有点模糊<small>明天再见</small></button>' +
+    '<button class="grade grade-good" data-g="2">认识<small>按记忆曲线复习</small></button>' +
+  '</div>' +
+  '<div class="center tiny dim mt16" id="card-tip">点击卡片或按 <span class="mono">空格</span> 显示释义</div>';
+
+  $('#card-src').textContent = { auto: '智能队列', due: '仅复习到期', all: '含新词', star: '生词本', new: '只学新词' }[src] || src;
+
+  function buildList(s) {
+    const p = pool(st.settings.level);
+    if (s === 'star') return shuffle(p.filter(o => st.stars[o.w]));
+    if (s === 'new') return p.filter(o => !st.ws[o.w] || !st.ws[o.w].learned).slice(0, st.settings.dailyNew);
+    if (s === 'due') return queue(st.settings.level).filter(o => st.ws[o.w] && st.ws[o.w].learned);
+    if (s === 'all') return shuffle(p).slice(0, st.settings.dailyNew);
+    return queue(st.settings.level).slice(0, st.settings.dailyNew + 60);
+  }
+
+  const flash = $('#flash'), front = $('#face-front'), back = $('#face-back'), grades = $('#grades');
+
+  function cur() { return list[idx]; }
+
+  function render() {
+    const w = cur();
+    if (!w) return summary();
+    flipped = false;
+    flash.classList.remove('flip');
+    grades.classList.add('hide');
+    $('#card-tip').classList.remove('hide');
+    const starred = st.stars[w.w];
+    front.innerHTML =
+      '<button class="icon-btn" data-star style="position:absolute;top:16px;right:16px;' + (starred ? 'color:var(--warn);border-color:var(--warn)' : '') + '" title="收藏到生词本">' + svg('star') + '</button>' +
+      '<span class="tag tag-gray">CET-' + w.lv + '</span>' +
+      '<div class="flash-word">' + esc(w.w) + '</div>' +
+      '<div class="flash-phon">' + esc(w.ph) + '</div>' +
+      '<button class="speak-btn" data-speak>' + svg('volume') + '</button>' +
+      '<div class="flash-hint">点击卡片显示释义 · 空格键</div>';
+    back.innerHTML =
+      '<div class="spread"><span class="tag">CET-' + w.lv + '</span><span class="tiny dim">下次复习：' + nextIv() + '</span></div>' +
+      '<div class="flash-word" style="font-size:32px">' + esc(w.w) + ' <span class="flash-phon" style="font-size:14px">' + esc(w.ph) + '</span></div>' +
+      '<div class="flash-def">' + esc(w.def) + '</div>' +
+      '<div class="flash-ex">' + esc(w.ex) + '<i>' + esc(w.excn) + '</i></div>' +
+      '<button class="btn btn-sm" data-speak style="align-self:center;margin-top:auto">' + svg('volume') + ' 朗读例句</button>';
+    $('#card-cnt').textContent = (idx + 1) + ' / ' + list.length;
+    $('#card-prog').style.width = pct(idx, list.length) + '%';
+    $('[data-star]', front).addEventListener('click', e => {
+      e.stopPropagation();
+      if (st.stars[w.w]) { delete st.stars[w.w]; toast('已取消收藏'); } else { st.stars[w.w] = 1; toast('已加入生词本', 'ok'); }
+      save(); render();
+    });
+    $$('[data-speak]').forEach(b => b.addEventListener('click', e => {
+      e.stopPropagation();
+      speak(b.closest('.flash-back') ? w.w + '. ' + w.ex : w.w);
+    }));
+  }
+
+  function nextIv() {
+    const s = st.ws[cur().w];
+    return s && s.iv ? s.iv + ' 天后' : '首次学习';
+  }
+
+  function flip() {
+    if (!cur()) return;
+    flipped = !flipped;
+    flash.classList.toggle('flip', flipped);
+    grades.classList.toggle('hide', !flipped);
+    $('#card-tip').classList.toggle('hide', flipped);
+    if (flipped && st.settings.autoSpeak) speak(cur().w);
+  }
+
+  function grade(g) {
+    const w = cur(); if (!w || !flipped) { if (!flipped) flip(); return; }
+    gradeWord(w.w, g);
+    if (g === 2) stat.good++; else if (g === 1) stat.hard++; else stat.bad++;
+    if (g === 0) {
+      retries[w.w] = (retries[w.w] || 0) + 1;
+      if (retries[w.w] <= 2) { list.push(w); }
+    }
+    idx++;
+    render();
+  }
+
+  flash.addEventListener('click', flip);
+  $$('#grades .grade').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); grade(Number(b.dataset.g)); }));
+
+  function onKey(e) {
+    if (e.target.matches('input,textarea')) return;
+    if (e.code === 'Space' || e.key === ' ') { e.preventDefault(); flip(); }
+    else if (e.key === '1') grade(0);
+    else if (e.key === '2') grade(1);
+    else if (e.key === '3') grade(2);
+    else if (e.key === 'Escape') location.hash = '#/vocab';
+  }
+  document.addEventListener('keydown', onKey);
+
+  function summary() {
+    document.removeEventListener('keydown', onKey);
+    const secs = Math.round((Date.now() - t0) / 1000);
+    const total = stat.good + stat.hard + stat.bad;
+    $('#view').innerHTML =
+    '<div class="card score-hero">' +
+      '<div class="center dim small">本轮学习完成</div>' +
+      '<div class="score-big" style="margin:8px 0">' + total + ' <span style="font-size:20px;color:var(--tx-3)">词</span></div>' +
+      ringDark(pct(stat.good, total), 120, 10, pct(stat.good, total) + '%') .replace('<svg', '<svg style="margin:8px auto 0;display:block"') +
+      '<div class="tiny dim mt8">一次记住率</div>' +
+      '<div class="result-stats">' +
+        '<div class="rs-cell"><b style="color:var(--ok)">' + stat.good + '</b><span>认识</span></div>' +
+        '<div class="rs-cell"><b style="color:var(--warn)">' + stat.hard + '</b><span>模糊</span></div>' +
+        '<div class="rs-cell"><b style="color:var(--bad)">' + stat.bad + '</b><span>不认识</span></div>' +
+        '<div class="rs-cell"><b>' + fmtT(secs) + '</b><span>用时</span></div>' +
+      '</div>' +
+      '<div class="row-wrap mt20" style="justify-content:center">' +
+        '<a class="btn btn-pri" href="#/vocab/quiz">' + svg('zap') + ' 立即测验巩固</a>' +
+        '<a class="btn" href="#/vocab/cards">' + svg('refresh') + ' 再来一组</a>' +
+        '<a class="btn" href="#/vocab">返回设置</a>' +
+      '</div>' +
+      '<div class="tiny dim mt16">「不认识」的词会在 10 分钟内再次出现，明天也会优先复习。</div>' +
+    '</div>';
+  }
+  function fmtT(s) { return s < 60 ? s + ' 秒' : Math.round(s / 60) + ' 分钟'; }
+
+  render();
+  return { destroy() { document.removeEventListener('keydown', onKey); if (window.speechSynthesis) speechSynthesis.cancel(); } };
+};
+
+/* ---------------- 混合测验 ---------------- */
+window.VIEWS.vocabQuiz = function (ctx) {
+  const st = S();
+  const fromWrong = ctx.q.from === 'wrong';
+  const base = fromWrong
+    ? Object.keys(st.wrongW).map(w => window.BY_WORD[w]).filter(Boolean)
+    : pool(st.settings.level).filter(o => st.ws[o.w] && st.ws[o.w].learned);
+  let cand = base.length >= 4 ? base : pool(st.settings.level);
+  if (cand.length < 4) {
+    $('#view').innerHTML = '<div class="empty"><div class="empty-ico">' + svg('book') + '</div><h4>词库里单词太少，无法出题</h4><p class="small">请先去「背单词」学习一些单词。</p><a class="btn btn-pri mt16" href="#/vocab/cards">去学习</a></div>';
+    return;
+  }
+  const size = Math.min(fromWrong ? cand.length : st.settings.quizSize, cand.length);
+  const chosen = shuffle(cand).slice(0, size);
+  const items = chosen.map(w => makeItem(w, cand));
+
+  let i = 0, right = 0, wrongList = [], t0 = Date.now();
+
+  $('#view').innerHTML =
+  '<div class="exam-bar">' +
+    '<a class="btn btn-sm" href="#/vocab">' + svg('left') + ' 退出</a>' +
+    '<div class="grow"><div class="progress thin"><i id="q-prog" style="width:0%"></i></div></div>' +
+    '<div class="tiny dim" id="q-cnt"></div>' +
+    '<div class="tag tag-ok" id="q-score">正确 0</div>' +
+  '</div>' +
+  '<div id="q-body"></div>';
+
+  const body = $('#q-body');
+
+  function makeItem(w, all) {
+    const learned = all.filter(x => x.w !== w.w);
+    const kinds = ['e2c', 'c2e', 'spell'];
+    if (window.speechSynthesis) kinds.push('listen');
+    let kind = kinds[Math.floor(Math.random() * kinds.length)];
+    if (st.ws[w.w] && st.ws[w.w].stage < 1 && kind === 'spell') kind = 'e2c';
+    const dis = pick(learned, 3);
+    let opts, ans;
+    if (kind === 'e2c' || kind === 'listen') {
+      const arr = shuffle([w].concat(dis));
+      opts = arr.map(o => o.def); ans = arr.findIndex(o => o.w === w.w);
+    } else if (kind === 'c2e') {
+      const arr = shuffle([w].concat(dis));
+      opts = arr.map(o => o.w); ans = arr.findIndex(o => o.w === w.w);
+    } else { opts = null; ans = -1; }
+    return { w, kind, opts, ans };
+  }
+
+  function render() {
+    const it = items[i];
+    if (!it) return done();
+    $('#q-cnt').textContent = (i + 1) + ' / ' + items.length;
+    $('#q-prog').style.width = pct(i, items.length) + '%';
+    const w = it.w;
+    const typeTxt = { e2c: '英选中', c2e: '中选英', listen: '听音辨词', spell: '看释义拼写' }[it.kind];
+
+    let head = '';
+    if (it.kind === 'e2c') head = '<div class="quiz-q">' + esc(w.w) + '</div><div class="center flash-phon">' + esc(w.ph) + '</div>';
+    else if (it.kind === 'listen') head = '<div class="center"><button class="speak-btn" id="big-speak" style="width:76px;height:76px;margin:12px auto">' + svg('volume') + '</button><div class="tiny dim">点击播放发音，选出你听到的单词</div></div>';
+    else if (it.kind === 'c2e') head = '<div class="quiz-q cn">' + esc(w.def) + '</div>';
+    else head = '<div class="quiz-q cn">' + esc(w.def) + '</div><div class="center tiny dim">拼出这个单词（' + w.w.length + ' 个字母）</div>';
+
+    let mid = '';
+    if (it.opts) {
+      mid = '<div class="opts">' + it.opts.map((o, k) =>
+        '<button class="opt" data-k="' + k + '"><span class="key">' + 'ABCD'[k] + '</span><span>' + esc(o) + '</span></button>').join('') + '</div>';
+    } else {
+      mid = '<div class="letters" id="slots">' + Array.from({ length: w.w.length }, (_, k) => '<span class="letter-slot" data-i="' + k + '"></span>').join('') + '</div>' +
+        '<input class="spell-input" id="spell" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入单词后回车">';
+    }
+
+    body.innerHTML =
+      '<div class="center mb8"><span class="tag">' + typeTxt + '</span></div>' + head + mid +
+      '<div id="fb"></div>' +
+      '<div class="center mt16 hide" id="next-wrap"><button class="btn btn-pri" id="next">下一题 ' + svg('right') + '</button></div>';
+
+    if (it.kind === 'listen') {
+      const sp = () => speak(w.w);
+      $('#big-speak').addEventListener('click', sp);
+      setTimeout(sp, 260);
+    }
+
+    let answered = false;
+    function finish(ok, given) {
+      if (answered) return;
+      answered = true;
+      if (ok) { right++; gradeWord(w.w, 2); if (fromWrong && st.wrongW[w.w]) delete st.wrongW[w.w]; }
+      else { wrongList.push(w); gradeWord(w.w, 0); st.wrongW[w.w] = { n: (st.wrongW[w.w] ? st.wrongW[w.w].n : 0) + 1, ts: Date.now() }; }
+      save();
+      $('#q-score').textContent = '正确 ' + right;
+      $$('.opt', body).forEach(b => {
+        b.disabled = true;
+        const k = Number(b.dataset.k);
+        if (it.opts && k === it.ans) b.classList.add('right');
+        else if (k === given && !ok) b.classList.add('wrong');
+      });
+      const sp = $('#spell');
+      if (sp) { sp.disabled = true; sp.classList.add(ok ? 'right' : 'wrong'); }
+      $('#fb').innerHTML =
+        '<div class="feedback ' + (ok ? 'good' : 'bad') + '">' +
+          '<b>' + (ok ? svg('check') + ' 回答正确' : svg('x') + ' 回答错误') + '</b>' +
+          '<div class="mt8"><b>' + esc(w.w) + '</b> <span class="mono dim">' + esc(w.ph) + '</span> · ' + esc(w.def) + '</div>' +
+          '<div class="flash-ex mt8">' + esc(w.ex) + '<i>' + esc(w.excn) + '</i></div>' +
+        '</div>';
+      $('#next-wrap').classList.remove('hide');
+      $('#next').focus();
+      speak(w.w);
+    }
+
+    if (it.opts) {
+      $$('.opt', body).forEach(b => b.addEventListener('click', () => finish(Number(b.dataset.k) === it.ans, Number(b.dataset.k))));
+    } else {
+      const sp = $('#spell'), slots = $$('#slots .letter-slot');
+      const sync = () => {
+        const v = sp.value.toLowerCase();
+        slots.forEach((s, k) => { s.textContent = v[k] || ''; s.classList.toggle('fill', !!v[k]); });
+      };
+      sp.addEventListener('input', sync);
+      sp.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); if (answered) { next(); return; } finish(sp.value.trim().toLowerCase() === w.w.toLowerCase()); }
+      });
+      setTimeout(() => sp.focus(), 80);
+    }
+
+    function onKeyQ(e) {
+      if (e.target.matches('input,textarea')) return;
+      const k = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 }[e.key.toLowerCase()];
+      if (!answered && it.opts && k !== undefined && k < it.opts.length) { finish(k === it.ans, k); e.preventDefault(); }
+      else if ((e.key === 'Enter' || e.key === ' ') && answered) { e.preventDefault(); next(); }
+    }
+    document.addEventListener('keydown', onKeyQ);
+    function next() {
+      document.removeEventListener('keydown', onKeyQ);
+      i++;
+      if (window.speechSynthesis) speechSynthesis.cancel();
+      render();
+    }
+    $('#next').addEventListener('click', next);
+  }
+
+  function done() {
+    const secs = Math.round((Date.now() - t0) / 1000);
+    const p = pct(right, items.length);
+    $('#view').innerHTML =
+    '<div class="card score-hero">' +
+      '<div class="dim small">测验结束</div>' +
+      '<div class="score-big mt8">' + p + '<span style="font-size:22px;color:var(--tx-3)">分</span></div>' +
+      '<div class="result-stats">' +
+        '<div class="rs-cell"><b style="color:var(--ok)">' + right + '</b><span>答对</span></div>' +
+        '<div class="rs-cell"><b style="color:var(--bad)">' + wrongList.length + '</b><span>答错</span></div>' +
+        '<div class="rs-cell"><b>' + items.length + '</b><span>总题数</span></div>' +
+        '<div class="rs-cell"><b>' + fmtSec(secs) + '</b><span>用时</span></div>' +
+      '</div>' +
+      (wrongList.length ? '<div class="mt20"><div class="tiny dim mb8">错词已自动加入错题本，间隔重复会优先安排它们：</div><div class="row-wrap" style="justify-content:center">' +
+        wrongList.map(w => '<span class="tag tag-bad">' + esc(w.w) + '</span>').join('') + '</div></div>' : '<div class="mt16 tag tag-ok">全对！记忆非常牢固</div>') +
+      '<div class="row-wrap mt20" style="justify-content:center">' +
+        '<a class="btn btn-pri" href="#/vocab/quiz">' + svg('refresh') + ' 再测一组</a>' +
+        (wrongList.length ? '<a class="btn btn-warn" href="#/vocab/quiz?from=wrong">' + svg('alert') + ' 只练错词</a>' : '') +
+        '<a class="btn" href="#/vocab/cards">' + svg('book') + ' 回到卡片</a><a class="btn" href="#/">首页</a>' +
+      '</div>' +
+    '</div>';
+    window.touchStreak(); save();
+  }
+
+  render();
+  return { destroy() { if (window.speechSynthesis) speechSynthesis.cancel(); } };
+};
+
+/* ---------------- 词表浏览 ---------------- */
+window.VIEWS.vocabList = function (ctx) {
+  const st = S();
+  let filter = ctx.q.filter || 'all';
+  let kw = '', shown = 60;
+
+  $('#view').innerHTML =
+  '<div class="page-head spread row-wrap"><div><h1>词表浏览</h1><div class="sub">共 ' + window.WORDS.length + ' 词，可按状态筛选、搜索、收藏与朗读。</div></div>' +
+    '<a class="btn" href="#/vocab">' + svg('left') + ' 返回</a></div>' +
+  '<div class="card card-pad mb16">' +
+    '<div class="row-wrap">' +
+      '<div class="seg" id="f-lv">' +
+        [['4', 'CET-4'], ['6', 'CET-6'], ['0', '全部']].map(a => '<button data-v="' + a[0] + '">' + a[1] + '</button>').join('') +
+      '</div>' +
+      '<div class="seg" id="f-st">' +
+        [['all', '全部'], ['new', '未学'], ['learn', '学习中'], ['due', '待复习'], ['master', '已熟练'], ['star', '生词本']].map(a => '<button data-v="' + a[0] + '">' + a[1] + '</button>').join('') +
+      '</div>' +
+      '<input class="input grow" id="kw" placeholder="搜索单词或释义…" style="max-width:260px">' +
+      '<span class="tag tag-gray" id="cnt"></span>' +
+      (Object.keys(st.stars).length ? '<a class="btn btn-sm" href="#/vocab/cards?src=star">' + svg('play') + ' 学生词本</a>' : '') +
+    '</div>' +
+  '</div>' +
+  '<div class="card" style="overflow:hidden"><div style="overflow-x:auto"><table class="word-table"><thead><tr>' +
+    '<th class="act-col" style="width:34px"></th><th>单词</th><th class="ph-col">音标</th><th class="def-col">释义 / 例句</th><th class="st-col" style="width:82px">状态</th><th class="due-col" style="width:70px">下次</th>' +
+  '</tr></thead><tbody id="tb"></tbody></table></div></div>' +
+  '<div class="center mt16" id="more-wrap"></div>';
+
+  const lv = String(st.settings.level);
+  const tb = $('#tb');
+
+  function data() {
+    let arr = window.WORDS.slice();
+    if (filter !== 'star') {
+      const l = $('#f-lv button.on');
+      const lvv = l ? l.dataset.v : lv;
+      if (lvv !== '0') arr = arr.filter(o => String(o.lv) === lvv);
+    }
+    if (filter !== 'all') {
+      if (filter === 'star') arr = arr.filter(o => st.stars[o.w]);
+      else arr = arr.filter(o => statusOf(o.w).k === filter);
+    }
+    if (kw) {
+      const k = kw.toLowerCase();
+      arr = arr.filter(o => o.w.toLowerCase().includes(k) || o.def.includes(kw));
+    }
+    return arr;
+  }
+
+  function paint() {
+    const arr = data();
+    $('#cnt').textContent = arr.length + ' 词';
+    const rows = arr.slice(0, shown).map(o => {
+      const s = statusOf(o.w), stt = st.ws[o.w];
+      return '<tr>' +
+        '<td class="act-col"><button class="icon-btn sp-btn" data-sp="' + esc(o.w) + '" title="朗读">' + svg('volume') + '</button></td>' +
+        '<td class="w"><span class="w-txt">' + esc(o.w) + '</span> <button class="icon-btn star-btn" data-star="' + esc(o.w) + '" title="收藏" style="' + (st.stars[o.w] ? 'color:var(--warn)' : 'opacity:.3') + '">' + svg('star') + '</button>' +
+          '<span class="tag tag-gray" style="margin-left:4px;font-size:10px;padding:1px 6px">' + o.lv + '</span></td>' +
+        '<td class="p ph-col">' + esc(o.ph) + '</td>' +
+        '<td class="def-col"><div>' + esc(o.def) + '</div><div class="tiny dim ex-line">' + esc(o.ex) + '</div></td>' +
+        '<td class="st-col"><span class="tag ' + s.c + '">' + s.t + '</span></td>' +
+        '<td class="tiny dim due-col">' + ivTxt(stt) + '</td>' +
+      '</tr>';
+    }).join('');
+    tb.innerHTML = rows || '<tr><td colspan="6"><div class="empty"><h4>没有匹配的单词</h4><p class="small">换个筛选条件或搜索词试试。</p></div></td></tr>';
+    $('#more-wrap').innerHTML = arr.length > shown
+      ? '<button class="btn" id="more">加载更多（还有 ' + (arr.length - shown) + ' 词）</button>' : '';
+    const m = $('#more'); if (m) m.addEventListener('click', () => { shown += 60; paint(); });
+    $$('[data-sp]', tb).forEach(b => b.addEventListener('click', () => speak(b.dataset.sp)));
+    $$('[data-star]', tb).forEach(b => b.addEventListener('click', () => {
+      const w = b.dataset.star;
+      if (st.stars[w]) delete st.stars[w]; else st.stars[w] = 1;
+      save(); paint();
+    }));
+  }
+
+  $$('#f-lv button').forEach(b => {
+    b.classList.toggle('on', b.dataset.v === lv);
+    b.addEventListener('click', () => { $$('#f-lv button').forEach(x => x.classList.remove('on')); b.classList.add('on'); shown = 60; paint(); });
+  });
+  $$('#f-st button').forEach(b => {
+    b.classList.toggle('on', b.dataset.v === filter);
+    b.addEventListener('click', () => {
+      $$('#f-st button').forEach(x => x.classList.remove('on')); b.classList.add('on');
+      filter = b.dataset.v; shown = 60;
+      if (filter === 'star') $$('#f-lv button').forEach(x => x.classList.remove('on'));
+      paint();
+    });
+  });
+  let kt = 0;
+  $('#kw').addEventListener('input', e => { clearTimeout(kt); kt = setTimeout(() => { kw = e.target.value.trim(); shown = 60; paint(); }, 160); });
+
+  paint();
+};
+
+})();
+
+/* ==== exam.js ==== */
+/* ============ 真题演练模块 ============ */
+(function () {
+"use strict";
+const { $, $$, esc, svg, toast, pct, clamp, fmtSec, modal, save, speak } = window;
+const S = () => window.S();
+
+const TYPE_TXT = { reading: '仔细阅读', cloze: '选词填空', matching: '长篇阅读匹配', translation: '段落翻译', writing: '短文写作' };
+const TYPE_SHORT = { reading: '阅读', cloze: '选词', matching: '匹配', translation: '翻译', writing: '写作' };
+const OBJECTIVE = { reading: 1, cloze: 1, matching: 1 };
+window.TYPE_TXT = TYPE_TXT; window.TYPE_SHORT = TYPE_SHORT;
+
+function isObj(ex) { return !!OBJECTIVE[ex.type]; }
+function totalPct(ex) { return isObj(ex) ? ex.weight * ex.questions.length : ex.weight; }
+function maxScore(ex) { return Math.round(totalPct(ex) / 100 * 710 * 10) / 10; }
+window.examMaxScore = maxScore;
+
+/* ---------------- 试卷列表 ---------------- */
+window.VIEWS.examList = function () {
+  const st = S();
+  let lv = String(st.settings.level), tp = 'all';
+
+  $('#view').innerHTML =
+  '<div class="page-head"><h1>真题演练</h1>' +
+    '<div class="sub">按四六级题型命题风格编写，限时作答、交卷后逐题精讲，错题自动进错题本。</div></div>' +
+  '<div class="card card-pad mb16">' +
+    '<div class="row-wrap">' +
+      '<div class="seg" id="f-lv">' +
+        [['4', 'CET-4'], ['6', 'CET-6'], ['0', '全部']].map(a => '<button data-v="' + a[0] + '"' + (a[0] === lv ? ' class="on"' : '') + '>' + a[1] + '</button>').join('') +
+      '</div>' +
+      '<div class="row-wrap" id="f-tp">' +
+        ['all', 'reading', 'cloze', 'matching', 'translation', 'writing']
+          .map(t => '<button class="chip' + (t === 'all' ? ' on' : '') + '" data-v="' + t + '">' + (t === 'all' ? '全部题型' : TYPE_TXT[t]) + '</button>').join('') +
+      '</div>' +
+    '</div>' +
+    '<div class="tiny dim mt12">评分折算按官方权重：仔细阅读每题 2%、长篇匹配每题 1%、选词填空每题 0.5%、翻译与写作各占 15%（满分 710）。</div>' +
+  '</div>' +
+  '<div class="paper-list" id="list"></div>';
+
+  function paint() {
+    let arr = window.EXAMS.slice();
+    if (lv !== '0') arr = arr.filter(e => String(e.level) === lv);
+    if (tp !== 'all') arr = arr.filter(e => e.type === tp);
+    const list = $('#list');
+    if (!arr.length) { list.innerHTML = '<div class="card"><div class="empty"><h4>没有符合条件的题目</h4><p class="small">换个级别或题型试试。</p></div></div>'; return; }
+    list.innerHTML = arr.map(e => {
+      const rec = st.exams[e.id], best = rec && rec.best;
+      const tries = rec ? rec.tries.length : 0;
+      const n = isObj(e) ? e.questions.length : (e.type === 'translation' ? e.points.length : e.checklist.length);
+      return '<div class="paper" data-go="' + e.id + '">' +
+        '<div class="paper-ico t-' + e.type + '">' + TYPE_SHORT[e.type] + '</div>' +
+        '<div class="paper-main"><h4>' + esc(e.title) + '</h4>' +
+          '<div class="paper-meta"><span class="tag">CET-' + e.level + '</span><span>' + esc(e.tag) + '</span>' +
+          '<span>' + svg('grid', 12) + ' ' + n + ' ' + (isObj(e) ? '题' : '个评分点') + '</span>' +
+          '<span>' + svg('clock', 12) + ' 建议 ' + e.minutes + ' 分钟</span>' +
+          '<span>' + svg('target', 12) + ' 折合 ' + maxScore(e) + ' 分</span>' +
+          (tries ? '<span class="tag tag-ok">已练 ' + tries + ' 次</span>' : '') + '</div>' +
+        '</div>' +
+        '<div class="paper-score">' + (best != null
+          ? '<b>' + best + '%</b><div class="tiny dim">最佳正确率</div>'
+          : '<span class="tag tag-gray">未开始</span>') + '</div>' +
+      '</div>';
+    }).join('');
+    $$('.paper', list).forEach(p => p.addEventListener('click', () => { location.hash = '#/exam/run/' + p.dataset.go; }));
+  }
+
+  $$('#f-lv button').forEach(b => b.addEventListener('click', () => {
+    $$('#f-lv button').forEach(x => x.classList.remove('on')); b.classList.add('on'); lv = b.dataset.v; paint();
+  }));
+  $$('#f-tp .chip').forEach(b => b.addEventListener('click', () => {
+    $$('#f-tp .chip').forEach(x => x.classList.remove('on')); b.classList.add('on'); tp = b.dataset.v; paint();
+  }));
+  paint();
+};
+
+/* ---------------- 作答 ---------------- */
+function bankOf(ex, v) {
+  const i = Number(v);
+  return (v == null || v === '' || isNaN(i) || !ex.bank[i]) ? null : ex.bank[i];
+}
+function bankLabel(ex, v) {
+  const b = bankOf(ex, v);
+  return b ? b[0] + '. ' + b[1] : '';
+}
+/* 取出选词填空第 n 空所在的句子，用于错题本回顾 */
+function blankCtx(ex, n) {
+  const p = ex.passage, m = p.indexOf('_' + n + '_');
+  if (m < 0) return '';
+  let e = p.indexOf('.', m + 3); if (e < 0) e = p.length - 1;
+  const s = Math.max(p.lastIndexOf('.', m), p.lastIndexOf('\n', m));
+  return p.slice(s + 1, e + 1).replace(/\s+/g, ' ').replace('_' + n + '_', '______').trim();
+}
+window.bankLabel = bankLabel; window.blankCtx = blankCtx;
+
+function renderPassage(ex, ans, mode) {
+  if (ex.type === 'matching') {
+    return ex.paragraphs.map(p =>
+      '<p><span class="para-tag">' + p[0] + '.</span>' + esc(p[1]) + '</p>').join('');
+  }
+  const paras = ex.passage.split(/\n{2,}/);
+  if (ex.type !== 'cloze') return paras.map(p => '<p>' + esc(p) + '</p>').join('');
+  return paras.map(p => '<p>' + esc(p).replace(/_(\d+)_/g, (m, n) => {
+    const q = ex.questions.find(x => x.id === n);
+    const sel = ans[n];
+    if (mode === 'run') {
+      return '<select class="blank-sel' + (sel == null ? ' empty' : '') + '" data-blank="' + n + '">' +
+        '<option value="">' + n + ' 选择…</option>' +
+        ex.bank.map((b, i) => '<option value="' + i + '"' + (Number(sel) === i ? ' selected' : '') + '>' + b[0] + '. ' + esc(b[1]) + '</option>').join('') +
+        '</select>';
+    }
+    const right = q && Number(sel) === q.answer;
+    const mineB = bankOf(ex, sel), rightB = q ? ex.bank[q.answer] : null;
+    const txt = mineB ? mineB[0] + '. ' + mineB[1] : '（未作答）';
+    return '<span class="blank-sel ' + (right ? 'right' : 'wrong') + '">' + n + ' ' + esc(txt) + '</span>' +
+      (right || !rightB ? '' : '<span class="blank-sel right" title="正确答案">✓ ' + esc(rightB[0] + '. ' + rightB[1]) + '</span>');
+  }) + '</p>').join('');
+}
+
+window.VIEWS.examRun = function (ctx) {
+  const st = S();
+  const ex = window.examById(ctx.args[0]);
+  if (!ex) { $('#view').innerHTML = '<div class="empty"><h4>题目不存在</h4><a class="btn mt16" href="#/exam">返回列表</a></div>'; return; }
+
+  const draft = st.drafts[ex.id] || {};
+  const RUN = { ans: Object.assign({}, draft.ans || {}), flags: {}, text: draft.text || '', checks: (draft.checks || []).slice(), sheet: false };
+  if (!isObj(ex) && !RUN.checks.length) RUN.checks = (ex.type === 'translation' ? ex.points : ex.checklist).map(() => false);
+
+  const obj = isObj(ex);
+  const total = obj ? ex.questions.length : RUN.checks.length;
+  let left = ex.minutes * 60, t0 = Date.now(), tid = 0, subTimer = 0;
+
+  $('#view').innerHTML =
+  '<div class="exam-bar">' +
+    '<a class="btn btn-sm" id="quit">' + svg('left') + ' 退出</a>' +
+    '<div class="grow" style="min-width:120px"><div style="font-size:13px;font-weight:600">' + esc(ex.title) + '</div>' +
+      '<div class="progress thin mt8"><i id="bar-prog" style="width:0%"></i></div></div>' +
+    '<div class="timer" id="timer">' + svg('clock') + ' <span></span></div>' +
+    (obj ? '<button class="btn btn-sm" id="sheet-btn">' + svg('grid') + ' 答题卡</button>' : '') +
+    '<button class="btn btn-sm btn-pri" id="submit">' + svg('check') + ' 交卷</button>' +
+  '</div>' +
+  (obj ? '<div class="card card-pad mb16 hide" id="sheet"></div>' : '') +
+  '<div id="exam-body"></div>';
+
+  const bodyEl = $('#exam-body');
+
+  /* --- 计时 --- */
+  function renderTimer() {
+    const el = $('#timer'); if (!el) return false;
+    const sp = $('span', el);
+    sp.textContent = left > 0 ? fmtSec(left) : '0:00';
+    el.className = 'timer' + (left <= 0 ? ' over' : left < 60 ? ' warn' : '');
+    return true;
+  }
+  function tick() {
+    left--;
+    if (!renderTimer()) return clearInterval(tid);
+    if (left <= 0) { clearInterval(tid); toast('时间到，已自动交卷', 'bad'); submit(true); }
+  }
+  tid = setInterval(tick, 1000);
+  renderTimer();
+
+  /* --- 渲染题目 --- */
+  function paint() {
+    if (obj) paintObjective(); else paintSubjective();
+    paintSheet();
+    updateBar();
+  }
+
+  function paintObjective() {
+    const leftCol =
+      '<div class="card exam-passage">' +
+        (ex.type === 'cloze'
+          ? '<div class="tiny dim mb12">从下方 15 个选项中选出能填入各空的最佳答案，每个选项最多使用一次。</div>' +
+            '<div class="bank-grid">' + ex.bank.map((b, i) => {
+              const used = Object.keys(RUN.ans).some(k => Number(RUN.ans[k]) === i);
+              return '<div class="bank-item' + (used ? ' used' : '') + '"><b>' + b[0] + ')</b><span>' + esc(b[1]) + '</span></div>';
+            }).join('') + '</div><hr class="divider">'
+          : '') +
+        (ex.type === 'matching' ? '<div class="tiny dim mb12">' + esc(ex.note || '') + '</div>' : '') +
+        renderPassage(ex, RUN.ans, 'run') +
+      '</div>';
+
+    const rightCol = '<div>' + ex.questions.map((q, i) => qCard(q, i)).join('') + '</div>';
+    bodyEl.innerHTML = '<div class="exam-layout"><div>' + leftCol + '</div>' + rightCol + '</div>';
+    bindQuestions();
+  }
+
+  function qCard(q, i) {
+    if (ex.type === 'cloze') {
+      const b = bankOf(ex, RUN.ans[q.id]);
+      return '<div class="q-card" id="q-' + q.id + '">' +
+        '<div class="q-head"><span class="q-no">' + q.id + '</span><div class="q-stem">第 ' + q.id + ' 空</div>' +
+          flagBtn(q.id) + '</div>' +
+        '<div class="row-wrap" style="gap:8px">' +
+          '<span class="tag ' + (b ? 'tag-ok' : 'tag-gray') + '" style="font-size:13px;padding:6px 10px">' +
+            (b ? esc(b[0] + '. ' + b[1]) : '未作答') + '</span>' +
+          '<span class="tiny dim">在左侧文章的空格处选择答案</span>' +
+        '</div>' +
+      '</div>';
+    }
+    if (ex.type === 'matching') {
+      const labels = ex.paragraphs.map(p => p[0]);
+      return '<div class="q-card" id="q-' + q.id + '">' +
+        '<div class="q-head"><span class="q-no">' + (i + 1) + '</span><div class="q-stem">' + esc(q.stem) + '</div>' +
+          flagBtn(q.id) + '</div>' +
+        '<div class="q-opts" style="grid-template-columns:repeat(5,1fr)">' + labels.map(L =>
+          '<button class="q-opt' + (RUN.ans[q.id] === L ? ' on' : '') + '" data-q="' + q.id + '" data-v="' + L + '" style="justify-content:center;padding:9px 4px"><span class="k" style="width:auto;padding:0 6px">' + L + '</span></button>').join('') +
+        '</div>' +
+        (RUN.flags[q.id] ? '' : '') +
+      '</div>';
+    }
+    return '<div class="q-card" id="q-' + q.id + '">' +
+      '<div class="q-head"><span class="q-no">' + (i + 1) + '</span><div class="q-stem">' + esc(q.stem) + '</div>' +
+        flagBtn(q.id) + '</div>' +
+      '<div class="q-opts">' + q.options.map((o, k) =>
+        '<button class="q-opt' + (Number(RUN.ans[q.id]) === k ? ' on' : '') + '" data-q="' + q.id + '" data-v="' + k + '">' +
+        '<span class="k">' + 'ABCD'[k] + '</span><span>' + esc(o.replace(/^[A-D]\)\s*/, '')) + '</span></button>').join('') +
+      '</div>' +
+    '</div>';
+  }
+
+  function flagBtn(qid) {
+    return '<button class="icon-btn q-flag" data-flag="' + qid + '" title="标记待检查" style="' +
+      (RUN.flags[qid] ? 'color:var(--warn);border-color:var(--warn);background:var(--warn-soft)' : '') + '">' + svg('flag') + '</button>';
+  }
+
+  function bindQuestions() {
+    $$('.q-opt', bodyEl).forEach(b => b.addEventListener('click', () => {
+      const qid = b.dataset.q;
+      RUN.ans[qid] = b.dataset.v.length === 1 && isNaN(Number(b.dataset.v)) ? b.dataset.v : Number(b.dataset.v);
+      st.drafts[ex.id] = { ans: RUN.ans, text: RUN.text }; save();
+      const card = b.closest('.q-card');
+      $$('.q-opt', card).forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      paintSheet(); updateBar();
+    }));
+    $$('[data-flag]', bodyEl).forEach(b => b.addEventListener('click', () => {
+      const q = b.dataset.flag;
+      if (RUN.flags[q]) delete RUN.flags[q]; else RUN.flags[q] = 1;
+      b.style.cssText = RUN.flags[q] ? 'color:var(--warn);border-color:var(--warn);background:var(--warn-soft)' : '';
+      paintSheet();
+    }));
+    $$('[data-blank]', bodyEl).forEach(s => s.addEventListener('change', () => {
+      RUN.ans[s.dataset.blank] = s.value === '' ? undefined : Number(s.value);
+      if (s.value === '') delete RUN.ans[s.dataset.blank];
+      st.drafts[ex.id] = { ans: RUN.ans, text: RUN.text }; save();
+      s.classList.toggle('empty', s.value === '');
+      /* 同步右侧「第 n 空」卡片，并标记选项库里已被占用的词 */
+      const b = bankOf(ex, RUN.ans[s.dataset.blank]);
+      const tag = $('#q-' + s.dataset.blank + ' .tag');
+      if (tag) {
+        tag.className = 'tag ' + (b ? 'tag-ok' : 'tag-gray');
+        tag.textContent = b ? b[0] + '. ' + b[1] : '未作答';
+      }
+      const used = {};
+      Object.keys(RUN.ans).forEach(k => { used[Number(RUN.ans[k])] = 1; });
+      $$('.bank-item', bodyEl).forEach((el, i) => el.classList.toggle('used', !!used[i]));
+      paintSheet(); updateBar();
+    }));
+  }
+
+  function paintSubjective() {
+    const isT = ex.type === 'translation';
+    const items = isT ? ex.points : ex.checklist;
+    const wc = wordCount(RUN.text);
+    bodyEl.innerHTML =
+    '<div class="card card-pad">' +
+      '<div class="row-wrap mb12"><span class="tag">' + (isT ? '段落翻译' : '短文写作') + '</span>' +
+        '<span class="tag tag-gray">建议 ' + ex.minutes + ' 分钟</span>' +
+        (isT ? '' : '<span class="tag ' + (wc >= ex.words[0] && wc <= ex.words[1] ? 'tag-ok' : 'tag-warn') + '" id="wc">字数 ' + wc + ' / ' + ex.words[0] + '-' + ex.words[1] + '</span>') + '</div>' +
+      '<div class="ref-block mb16" style="white-space:pre-wrap">' + esc(ex.prompt) + '</div>' +
+      (isT ? '' : '<div class="mb16"><div class="small muted mb8"><b>写作提纲参考</b></div>' +
+        '<ul class="small muted" style="margin:0;padding-left:20px;line-height:2">' + ex.outline.map(o => '<li>' + esc(o) + '</li>').join('') + '</ul></div>') +
+      '<textarea class="input" id="ans-text" rows="12" placeholder="' + (isT ? '在此输入你的英文译文…' : 'Type your essay here…') + '">' + esc(RUN.text) + '</textarea>' +
+      '<div class="row-wrap mt12 spread">' +
+        '<div class="tiny dim">草稿会自动保存在本机，刷新不丢失。</div>' +
+        '<div class="row-wrap">' +
+          '<button class="btn btn-sm" id="btn-example">' + svg('eye') + ' 先看范文/参考译文</button>' +
+          '<button class="btn btn-sm btn-pri" id="btn-self">' + svg('check') + ' 对照评分点自评</button>' +
+        '</div>' +
+      '</div>' +
+      '<div id="sub-area"></div>' +
+    '</div>';
+
+    const ta = $('#ans-text');
+    ta.addEventListener('input', () => {
+      RUN.text = ta.value;
+      st.drafts[ex.id] = { ans: RUN.ans, text: RUN.text }; save();
+      const w = wordCount(RUN.text);
+      const el = $('#wc');
+      if (el) { el.textContent = '字数 ' + w + ' / ' + ex.words[0] + '-' + ex.words[1]; el.className = 'tag ' + (w >= ex.words[0] && w <= ex.words[1] ? 'tag-ok' : 'tag-warn'); }
+      clearTimeout(subTimer); subTimer = setTimeout(updateBar, 400);
+    });
+    $('#btn-example').addEventListener('click', () => showRef(ex, false));
+    $('#btn-self').addEventListener('click', () => showSelf(items));
+    updateBar();
+  }
+
+  function showSelf(items) {
+    modal({
+      title: '对照评分点自评', sub: '逐项核对自己的答案，勾选已经做到的要点。系统按勾选比例折算得分。',
+      okText: '完成自评并交卷',
+      body: '<div class="check-list">' + items.map((p, i) =>
+        '<div class="check-item' + (RUN.checks[i] ? ' on' : '') + '" data-i="' + i + '"><span class="check-box">' + svg('check') + '</span><span>' + esc(p) + '</span></div>').join('') + '</div>',
+      onOk(root) {
+        $$('.check-item', root).forEach(el => { RUN.checks[Number(el.dataset.i)] = el.classList.contains('on'); });
+        st.drafts[ex.id] = { ans: RUN.ans, text: RUN.text, checks: RUN.checks }; save();
+        submit(false);
+      }
+    });
+    $$('.check-item', $('#modal-root')).forEach(el => el.addEventListener('click', () => el.classList.toggle('on')));
+  }
+
+  function paintSheet() {
+    if (!obj) return;
+    const box = $('#sheet');
+    box.innerHTML = '<div class="spread mb12"><b class="small">答题卡</b><span class="tiny dim">已答 ' + answeredCount() + ' / ' + total + '</span></div>' +
+      '<div class="sheet">' + ex.questions.map((q, i) =>
+        '<button class="sheet-btn' + (RUN.ans[q.id] != null && RUN.ans[q.id] !== '' ? ' done' : '') + (RUN.flags[q.id] ? ' flag' : '') + '" data-jump="' + q.id + '">' + (i + 1) + '</button>').join('') + '</div>';
+    $$('[data-jump]', box).forEach(b => b.addEventListener('click', () => {
+      const el = document.getElementById('q-' + b.dataset.jump);
+      if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.style.boxShadow = '0 0 0 3px var(--brand-soft)'; setTimeout(() => el.style.boxShadow = '', 1400); }
+    }));
+  }
+
+  function answeredCount() {
+    if (!obj) return RUN.text.trim() ? 1 : 0;
+    return ex.questions.filter(q => RUN.ans[q.id] != null && RUN.ans[q.id] !== '').length;
+  }
+  function updateBar() {
+    const el = $('#bar-prog'); if (!el) return;   /* 视图已切换时忽略延迟回调 */
+    const c = answeredCount();
+    el.style.width = pct(obj ? c : (c ? 100 : 0), total) + '%';
+    const sh = $('#sheet .tiny'); if (sh) sh.textContent = '已答 ' + c + ' / ' + total;
+  }
+
+  /* --- 交卷 --- */
+  function submit(auto) {
+    clearInterval(tid);
+    const c = answeredCount();
+    const doSubmit = () => {
+      const sec = Math.round((Date.now() - t0) / 1000);
+      let ok = 0;
+      if (obj) {
+        ex.questions.forEach(q => {
+          const key = ex.id + '|' + q.id;
+          const mine = RUN.ans[q.id];
+          const good = String(mine) === String(q.answer);
+          if (good) { ok++; delete st.wrongQ[key]; }
+          else st.wrongQ[key] = { n: (st.wrongQ[key] ? st.wrongQ[key].n : 0) + 1, ts: Date.now() };
+        });
+      } else ok = RUN.checks.filter(Boolean).length;
+
+      const p = pct(ok, total);
+      const est = Math.round((obj ? ok * ex.weight : p / 100 * ex.weight) / 100 * 710 * 10) / 10;
+      if (!st.exams[ex.id]) st.exams[ex.id] = { best: 0, tries: [] };
+      const rec = { d: Date.now(), ok, tot: total, p, est, sec, ans: RUN.ans, text: RUN.text, checks: RUN.checks };
+      st.exams[ex.id].tries.push(rec);
+      if (st.exams[ex.id].tries.length > 15) st.exams[ex.id].tries.shift();
+      st.exams[ex.id].best = Math.max(st.exams[ex.id].best || 0, p);
+      delete st.drafts[ex.id];
+      window.day().ex++; window.touchStreak(); save();
+      location.hash = '#/exam/result/' + ex.id;
+    };
+
+    if (auto) { doSubmit(); return; }
+    const missing = obj ? ex.questions.filter(q => RUN.ans[q.id] == null || RUN.ans[q.id] === '').length : (RUN.text.trim() ? 0 : 1);
+    if (!missing) { doSubmit(); return; }
+    modal({
+      title: '确认交卷？',
+      sub: obj ? ('还有 ' + missing + ' 题未作答，未作答按错误计算。') : '你还没有写内容，交卷将记为 0 分。确定现在交卷吗？',
+      okText: '仍然交卷', cancelText: '继续作答', onOk: doSubmit
+    });
+  }
+
+  $('#submit').addEventListener('click', () => submit(false));
+  $('#quit').addEventListener('click', () => {
+    modal({
+      title: '退出本次作答？', sub: '草稿已自动保存，下次进入可继续（计时会重新开始）。',
+      okText: '退出', danger: true, onOk() { location.hash = '#/exam'; }
+    });
+  });
+  if (obj) $('#sheet-btn').addEventListener('click', () => {
+    const s = $('#sheet'); s.classList.toggle('hide'); $('#sheet-btn').classList.toggle('btn-pri');
+  });
+
+  paint();
+  return { destroy() { clearInterval(tid); clearTimeout(subTimer); } };
+};
+
+function wordCount(t) {
+  const m = String(t || '').trim().match(/[A-Za-z0-9'’-]+/g);
+  return m ? m.length : 0;
+}
+window.wordCount = wordCount;
+
+function showRef(ex, withScore) {
+  const isT = ex.type === 'translation';
+  modal({
+    title: isT ? '参考译文' : '参考范文', okText: '知道了', cancelText: null,
+    body: '<div class="ref-block" style="white-space:pre-wrap">' + esc(isT ? ex.reference : ex.sample) + '</div>' +
+      (isT && ex.tip ? '<div class="q-explain mt12"><b>评分提示</b><br>' + esc(ex.tip) + '</div>' : '') +
+      '<div class="mt12"><b class="small">核心得分点</b><div class="check-list mt8">' +
+      (isT ? ex.points : ex.checklist).map(p => '<div class="check-item" style="cursor:default"><span class="check-box" style="border-color:var(--brand)"></span><span>' + esc(p) + '</span></div>').join('') +
+      '</div></div>',
+    focus: false
+  });
+}
+window.showRef = showRef;
+
+/* ---------------- 成绩与精讲 ---------------- */
+window.VIEWS.examResult = function (ctx) {
+  const st = S();
+  const ex = window.examById(ctx.args[0]);
+  if (!ex) { $('#view').innerHTML = '<div class="empty"><h4>题目不存在</h4><a class="btn mt16" href="#/exam">返回列表</a></div>'; return; }
+  const rec = (st.exams[ex.id] && st.exams[ex.id].tries.slice(-1)[0]) || null;
+  if (!rec) { location.hash = '#/exam/run/' + ex.id; return; }
+
+  const obj = isObj(ex);
+  const ans = rec.ans || {};
+  const color = rec.p >= 80 ? 'var(--ok)' : rec.p >= 60 ? 'var(--warn)' : 'var(--bad)';
+  const word = rec.p >= 90 ? '几乎满分，非常稳' : rec.p >= 75 ? '掌握良好，继续保持' : rec.p >= 60 ? '及格水平，仍有提升空间' : '需要重点复盘';
+
+  let reviewHtml = '';
+  if (obj) {
+    reviewHtml =
+    '<div class="card card-pad mb16">' +
+      '<div class="spread mb12"><b style="font-size:15px">原文回顾</b><button class="btn btn-sm" id="toggle-passage">' + svg('eye') + ' 展开 / 收起</button></div>' +
+      '<div id="passage-box" class="hide">' +
+        (ex.type === 'cloze' ? '<div class="bank-grid">' + ex.bank.map(b => '<div class="bank-item"><b>' + b[0] + ')</b><span>' + esc(b[1]) + '</span></div>').join('') + '</div><hr class="divider">' : '') +
+        '<div class="exam-passage" style="position:static;max-height:none;padding:0">' + renderPassage(ex, ans, 'review') + '</div>' +
+      '</div>' +
+    '</div>' +
+    ex.questions.map((q, i) => {
+      const mine = ans[q.id], good = String(mine) === String(q.answer);
+      return '<div class="q-card">' +
+        '<div class="q-head"><span class="q-no">' + (i + 1) + '</span><div class="q-stem">' + esc(ex.type === 'cloze' ? '第 ' + q.id + ' 空' : q.stem) + '</div>' +
+          '<span class="tag ' + (good ? 'tag-ok' : 'tag-bad') + '" style="margin-left:auto">' + (good ? '答对' : '答错') + '</span></div>' +
+        (q.options
+          ? '<div class="q-opts">' + q.options.map((o, k) =>
+              '<div class="q-opt' + (k === q.answer ? ' right' : (k === Number(mine) && !good ? ' wrong' : '')) + '" style="cursor:default">' +
+              '<span class="k">' + 'ABCD'[k] + '</span><span>' + esc(o.replace(/^[A-D]\)\s*/, '')) + '</span></div>').join('') + '</div>'
+          : ex.type === 'matching'
+          ? '<div class="q-opts" style="grid-template-columns:repeat(5,1fr)">' + ex.paragraphs.map(p =>
+              '<div class="q-opt' + (p[0] === q.answer ? ' right' : (p[0] === mine && !good ? ' wrong' : '')) + '" style="cursor:default;justify-content:center;padding:9px 4px"><span class="k" style="width:auto;padding:0 6px">' + p[0] + '</span></div>').join('') + '</div>'
+          : '<div class="row-wrap" style="gap:8px"><span class="tag ' + (good ? 'tag-ok' : 'tag-bad') + '" style="font-size:13px;padding:6px 10px">你的答案：' + esc(bankLabel(ex, mine) || '未作答') + '</span>' +
+              '<span class="tag tag-ok" style="font-size:13px;padding:6px 10px">正确答案：' + esc(bankLabel(ex, q.answer)) + '</span></div>') +
+        '<div class="q-explain"><b>' + (good ? '解析' : '正确答案 ' + (q.options ? 'ABCD'[q.answer] : bankLabel(ex, q.answer) || q.answer) + ' · 解析') + '</b><br>' + esc(q.explain) + '</div>' +
+      '</div>';
+    }).join('');
+  } else {
+    const isT = ex.type === 'translation';
+    const items = isT ? ex.points : ex.checklist;
+    reviewHtml =
+    '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">' +
+      '<div class="card card-pad"><b style="font-size:15px">你的' + (isT ? '译文' : '作文') + '</b>' +
+        '<div class="ref-block mt12" style="white-space:pre-wrap">' + (rec.text ? esc(rec.text) : '<span class="dim">（未作答）</span>') + '</div>' +
+        (isT ? '' : '<div class="tiny dim mt8">字数：' + wordCount(rec.text) + '（要求 ' + ex.words[0] + '–' + ex.words[1] + '）</div>') +
+      '</div>' +
+      '<div class="card card-pad"><b style="font-size:15px">' + (isT ? '参考译文' : '参考范文') + '</b>' +
+        '<div class="ref-block mt12" style="white-space:pre-wrap;color:var(--tx-2)">' + esc(isT ? ex.reference : ex.sample) + '</div>' +
+        '<button class="btn btn-sm mt12" id="speak-ref">' + svg('volume') + ' 朗读范文</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="card card-pad mt16"><b style="font-size:15px">评分点核对（' + rec.checks.filter(Boolean).length + ' / ' + items.length + '）</b>' +
+      '<div class="check-list mt12">' + items.map((p, i) =>
+        '<div class="check-item' + (rec.checks[i] ? ' on' : '') + '" style="cursor:default"><span class="check-box">' + svg('check') + '</span><span>' + esc(p) + '</span></div>').join('') + '</div>' +
+      (ex.tip ? '<div class="q-explain mt12"><b>评分提示</b><br>' + esc(ex.tip) + '</div>' : '') +
+    '</div>';
+  }
+
+  $('#view').innerHTML =
+  '<div class="card score-hero mb16">' +
+    '<div class="dim small">' + esc(ex.title) + ' · ' + esc(ex.tag) + '</div>' +
+    '<div class="score-big mt8" style="color:' + color + '">' + rec.p + '<span style="font-size:22px">%</span></div>' +
+    '<div class="small muted mt8">' + word + '</div>' +
+    '<div class="result-stats">' +
+      '<div class="rs-cell"><b>' + rec.ok + ' / ' + rec.tot + '</b><span>' + (obj ? '答对题数' : '达成评分点') + '</span></div>' +
+      '<div class="rs-cell"><b>' + rec.est + '</b><span>折合分（满分 ' + maxScore(ex) + '）</span></div>' +
+      '<div class="rs-cell"><b>' + fmtSec(rec.sec) + '</b><span>用时（建议 ' + ex.minutes + ':00）</span></div>' +
+      '<div class="rs-cell"><b>' + ((st.exams[ex.id] && st.exams[ex.id].tries.length) || 1) + '</b><span>累计练习次数</span></div>' +
+    '</div>' +
+    '<div class="row-wrap mt20" style="justify-content:center">' +
+      '<a class="btn btn-pri" href="#/exam/run/' + ex.id + '">' + svg('refresh') + ' 再做一遍</a>' +
+      '<a class="btn" href="#/exam">' + svg('paper') + ' 题目列表</a>' +
+      '<a class="btn" href="#/wrong">' + svg('alert') + ' 错题本</a>' +
+      '<a class="btn" href="#/">' + svg('home') + ' 首页</a>' +
+    '</div>' +
+  '</div>' +
+  (obj ? '<h3 style="font-size:17px;margin:0 0 12px">逐题精讲</h3>' : '<h3 style="font-size:17px;margin:0 0 12px">对照批改</h3>') +
+  reviewHtml;
+
+  const tp = $('#toggle-passage');
+  if (tp) tp.addEventListener('click', () => $('#passage-box').classList.toggle('hide'));
+  const sr = $('#speak-ref');
+  if (sr) sr.addEventListener('click', () => speak(ex.type === 'translation' ? ex.reference : ex.sample));
+};
+
+})();
+
+/* ==== stats.js ==== */
+/* ============ 错题本 / 统计 / 设置 ============ */
+(function () {
+"use strict";
+const { $, $$, esc, svg, toast, pct, clamp, fmtSec, modal, save, speak, ringDark, vocabStat } = window;
+const S = () => window.S();
+
+/* ---------------- 错题本 ---------------- */
+window.VIEWS.wrongBook = function () {
+  const st = S();
+  const qKeys = Object.keys(st.wrongQ).sort((a, b) => st.wrongQ[b].ts - st.wrongQ[a].ts);
+  const wKeys = Object.keys(st.wrongW).sort((a, b) => st.wrongW[b].ts - st.wrongW[a].ts);
+
+  $('#view').innerHTML =
+  '<div class="page-head"><h1>错题本</h1>' +
+    '<div class="sub">做错的题目和单词自动归档；重做答对后会自动移出。</div></div>' +
+  '<div class="row-wrap mb16"><div class="seg" id="tab">' +
+    '<button data-v="q" class="' + (qKeys.length || !wKeys.length ? 'on' : '') + '">错题 ' + qKeys.length + '</button>' +
+    '<button data-v="w"' + (!qKeys.length && wKeys.length ? ' class="on"' : '') + '>错词 ' + wKeys.length + '</button>' +
+  '</div></div><div id="wb"></div>';
+
+  function paintQ() {
+    const box = $('#wb');
+    if (!qKeys.length) { box.innerHTML = emptyBox('alert', '错题本是空的', '继续保持！做错的题目会自动出现在这里。', '#/exam', '去刷题'); return; }
+    const byExam = {};
+    qKeys.forEach(k => {
+      const [eid, qid] = k.split('|');
+      (byExam[eid] = byExam[eid] || []).push(qid);
+    });
+    box.innerHTML = Object.keys(byExam).map(eid => {
+      const ex = window.examById(eid);
+      if (!ex) return '';
+      return '<div class="card card-pad mb16">' +
+        '<div class="spread row-wrap mb12"><div><b style="font-size:15px">' + esc(ex.title) + '</b>' +
+          '<div class="tiny dim mt8">' + esc(ex.tag) + ' · 错 ' + byExam[eid].length + ' 题</div></div>' +
+          '<a class="btn btn-sm btn-pri" href="#/exam/run/' + eid + '">' + svg('refresh') + ' 重做整套</a></div>' +
+        byExam[eid].map(qid => {
+          const q = ex.questions.find(x => String(x.id) === String(qid));
+          if (!q) return '';
+          const rec = st.wrongQ[eid + '|' + qid];
+          return '<div class="q-card" style="box-shadow:none">' +
+            '<div class="q-head"><span class="q-no">!</span><div class="q-stem">' + esc(ex.type === 'cloze' ? '第 ' + q.id + ' 空' : q.stem) + '</div>' +
+              '<span class="tag tag-bad" style="margin-left:auto">错 ' + rec.n + ' 次</span></div>' +
+            (q.options ? '<div class="q-opts">' + q.options.map((o, k) =>
+              '<div class="q-opt" style="cursor:default"><span class="k">' + 'ABCD'[k] + '</span><span>' + esc(o.replace(/^[A-D]\)\s*/, '')) + '</span></div>').join('') + '</div>'
+              : ex.type === 'matching'
+              ? '<div class="q-opts" style="grid-template-columns:repeat(5,1fr)">' + ex.paragraphs.map(p =>
+                '<div class="q-opt" style="cursor:default;justify-content:center;padding:9px 4px"><span class="k" style="width:auto;padding:0 6px">' + p[0] + '</span></div>').join('') + '</div>'
+              : '<div class="tiny dim">' + esc(blankCtx(ex, q.id) || '在原文第 ' + q.id + ' 空处作答') + '</div>') +
+            '<button class="btn btn-sm mt12" data-reveal="' + eid + '|' + qid + '">' + svg('eye') + ' 查看答案与解析</button>' +
+            '<div class="q-explain hide mt12" data-ans="' + eid + '|' + qid + '"><b>正确答案：' + (q.options ? 'ABCD'[q.answer] : ex.type === 'matching' ? q.answer : bankLabel(ex, q.answer)) + '</b><br>' + esc(q.explain) + '</div>' +
+          '</div>';
+        }).join('') +
+      '</div>';
+    }).join('');
+
+    $$('[data-reveal]', box).forEach(b => b.addEventListener('click', () => {
+      const el = $('[data-ans="' + b.dataset.reveal + '"]', box);
+      const open = !el.classList.contains('hide');
+      el.classList.toggle('hide');
+      b.innerHTML = open ? svg('eye') + ' 查看答案与解析' : svg('x') + ' 收起答案';
+    }));
+  }
+
+  function paintW() {
+    const box = $('#wb');
+    if (!wKeys.length) { box.innerHTML = emptyBox('star', '错词本是空的', '测验中答错的单词会自动出现在这里。', '#/vocab/quiz', '去做测验'); return; }
+    box.innerHTML =
+    '<div class="card card-pad mb16"><div class="spread row-wrap">' +
+      '<div><b style="font-size:15px">错词强化训练</b><div class="tiny dim mt8">共 ' + wKeys.length + ' 个错词，答对后自动移出错词本</div></div>' +
+      '<div class="row-wrap"><a class="btn btn-sm btn-pri" href="#/vocab/quiz?from=wrong">' + svg('zap') + ' 只练错词</a>' +
+      '<a class="btn btn-sm" href="#/vocab/cards?src=star">' + svg('book') + ' 卡片模式</a></div>' +
+    '</div></div>' +
+    '<div class="card" style="overflow:hidden"><table class="word-table"><thead><tr>' +
+      '<th style="width:34px"></th><th>单词</th><th>音标</th><th class="ex-col">释义</th><th style="width:70px">错次</th><th style="width:60px"></th>' +
+    '</tr></thead><tbody>' + wKeys.map(w => {
+      const o = window.BY_WORD[w]; if (!o) return '';
+      return '<tr><td><button class="icon-btn" data-sp="' + esc(w) + '" style="width:28px;height:28px;border:0">' + svg('volume') + '</button></td>' +
+        '<td class="w">' + esc(o.w) + '</td><td class="p">' + esc(o.ph) + '</td>' +
+        '<td class="ex-col"><div>' + esc(o.def) + '</div><div class="tiny dim">' + esc(o.ex) + '</div></td>' +
+        '<td><span class="tag tag-bad">' + st.wrongW[w].n + '</span></td>' +
+        '<td><button class="icon-btn" data-del="' + esc(w) + '" title="移出错词本" style="width:28px;height:28px;border:0;color:var(--tx-3)">' + svg('trash') + '</button></td></tr>';
+    }).join('') + '</tbody></table></div>';
+
+    $$('[data-sp]', box).forEach(b => b.addEventListener('click', () => speak(b.dataset.sp)));
+    $$('[data-del]', box).forEach(b => b.addEventListener('click', () => {
+      delete st.wrongW[b.dataset.del]; save(); toast('已移出错词本', 'ok'); window.route();
+    }));
+  }
+
+  function emptyBox(i, t, d, h, b) {
+    return '<div class="card"><div class="empty"><div class="empty-ico">' + svg(i) + '</div><h4>' + t + '</h4>' +
+      '<p class="small">' + d + '</p><a class="btn btn-pri mt16" href="' + h + '">' + b + '</a></div></div>';
+  }
+
+  $$('#tab button').forEach(b => b.addEventListener('click', () => {
+    $$('#tab button').forEach(x => x.classList.remove('on')); b.classList.add('on');
+    b.dataset.v === 'q' ? paintQ() : paintW();
+  }));
+  const onTab = $('#tab button.on');
+  if (onTab && onTab.dataset.v === 'q') paintQ(); else paintW();
+};
+
+/* ---------------- 统计 ---------------- */
+window.VIEWS.stats = function () {
+  const st = S();
+  const vs4 = vocabStat(4), vs6 = vocabStat(6), vs = vocabStat(st.settings.level);
+  const dayKeys = Object.keys(st.days).sort();
+  const totalDays = dayKeys.filter(k => active(st.days[k])).length;
+  const totalSec = dayKeys.reduce((a, k) => a + (st.days[k].sec || 0), 0);
+  const totalWords = dayKeys.reduce((a, k) => a + (st.days[k].nw || 0), 0);
+  const totalOk = dayKeys.reduce((a, k) => a + (st.days[k].ok || 0), 0);
+  const totalNg = dayKeys.reduce((a, k) => a + (st.days[k].ng || 0), 0);
+  const allTries = Object.keys(st.exams).reduce((a, k) => a + st.exams[k].tries.length, 0);
+  const acc = pct(totalOk, totalOk + totalNg);
+
+  const byType = {};
+  Object.keys(st.exams).forEach(eid => {
+    const ex = window.examById(eid); if (!ex || !window.TYPE_SHORT[ex.type]) return;
+    const t = byType[ex.type] = byType[ex.type] || { ok: 0, tot: 0, n: 0 };
+    st.exams[eid].tries.forEach(r => { t.ok += r.ok; t.tot += r.tot; t.n++; });
+  });
+
+  const recent = [];
+  Object.keys(st.exams).forEach(eid => {
+    const ex = window.examById(eid); if (!ex) return;
+    st.exams[eid].tries.forEach(r => recent.push({ ex, r }));
+  });
+  recent.sort((a, b) => b.r.d - a.r.d);
+
+  $('#view').innerHTML =
+  '<div class="page-head"><h1>学习统计</h1><div class="sub">数据全部保存在你自己的浏览器里，不会上传。</div></div>' +
+
+  '<div class="today-row mb16">' +
+    bigCell('flame', st.streak.n, '连续打卡（天）') +
+    bigCell('target', totalDays, '累计学习天数') +
+    bigCell('layers', totalWords, '累计新学单词') +
+    bigCell('check', acc + '%', '单词测验正确率') +
+    bigCell('paper', allTries, '真题练习次数') +
+    bigCell('clock', Math.round(totalSec / 60) + '分', '累计学习时长') +
+  '</div>' +
+
+  '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(310px,1fr))">' +
+    '<div class="card card-pad">' +
+      '<h3 style="font-size:16px" class="mb16">词汇掌握情况</h3>' +
+      '<div class="center">' + ringDark(vs.pctMaster, 132, 11, vs.pctMaster + '%') + '<div class="tiny dim mt8">熟练率（间隔 ≥ 21 天）</div></div>' +
+      '<div class="mt16">' +
+        bar('已学', vs.learned, vs.total) +
+        bar('学习中', vs.learned - vs.master, vs.total) +
+        bar('已熟练', vs.master, vs.total) +
+        bar('待复习', vs.due, vs.total) +
+      '</div>' +
+      '<hr class="divider">' +
+      '<div class="row-wrap spread tiny"><span>CET-4：已学 ' + vs4.learned + '/' + vs4.total + ' · 熟练 ' + vs4.master + '</span>' +
+        '<span>CET-6：已学 ' + vs6.learned + '/' + vs6.total + ' · 熟练 ' + vs6.master + '</span></div>' +
+    '</div>' +
+
+    '<div class="card card-pad">' +
+      '<h3 style="font-size:16px" class="mb8">近 12 周学习热力图</h3>' +
+      '<div class="tiny dim mb12">颜色越深表示当天学习量越大</div>' +
+      heatmap() +
+      '<div class="row-wrap mt12 tiny dim" style="justify-content:flex-end">少 ' +
+        ['<span class="heat-cell" style="width:13px;display:inline-block"></span>',
+         '<span class="heat-cell l1" style="width:13px;display:inline-block"></span>',
+         '<span class="heat-cell l2" style="width:13px;display:inline-block"></span>',
+         '<span class="heat-cell l3" style="width:13px;display:inline-block"></span>',
+         '<span class="heat-cell l4" style="width:13px;display:inline-block"></span>'].join('') + ' 多</div>' +
+    '</div>' +
+  '</div>' +
+
+  '<div class="grid mt16" style="grid-template-columns:repeat(auto-fit,minmax(310px,1fr))">' +
+    '<div class="card card-pad">' +
+      '<h3 style="font-size:16px" class="mb16">各题型正确率</h3>' +
+      (Object.keys(byType).length
+        ? Object.keys(byType).map(k => bar(window.TYPE_TXT[k], byType[k].ok, byType[k].tot, pct(byType[k].ok, byType[k].tot) + '%')).join('') +
+          '<div class="tiny dim mt8">共完成 ' + allTries + ' 次练习。正确率低于 60% 的题型建议重点突破。</div>'
+        : '<div class="empty" style="padding:26px 0"><h4>还没有练习记录</h4><a class="btn btn-sm btn-pri mt12" href="#/exam">去刷真题</a></div>') +
+    '</div>' +
+
+    '<div class="card card-pad">' +
+      '<h3 style="font-size:16px" class="mb12">最近练习</h3>' +
+      (recent.length
+        ? '<div style="max-height:290px;overflow:auto">' + recent.slice(0, 12).map(x =>
+            '<div class="hist-item"><div class="hist-badge" style="' + (x.r.p >= 60 ? 'background:var(--ok-soft);color:var(--ok)' : 'background:var(--bad-soft);color:var(--bad)') + '">' + x.r.p + '%</div>' +
+            '<div class="grow" style="min-width:0"><div class="small" style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(x.ex.title) + '</div>' +
+            '<div class="tiny dim">' + esc(x.ex.tag) + ' · ' + new Date(x.r.d).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' · 用时 ' + fmtSec(x.r.sec) + '</div></div>' +
+            '<a class="btn btn-sm" href="#/exam/result/' + x.ex.id + '">回顾</a></div>').join('') + '</div>'
+        : '<div class="empty" style="padding:26px 0"><h4>还没有练习记录</h4><p class="small">完成一次真题演练后这里会显示成绩曲线。</p></div>') +
+    '</div>' +
+  '</div>';
+
+  function active(d) { return (d.nw || 0) + (d.rv || 0) + (d.ex || 0) > 0; }
+  function bigCell(i, v, l) {
+    return '<div class="today-cell" style="display:flex;gap:11px;align-items:center">' +
+      '<span class="plan-dot">' + svg(i) + '</span><span><div class="val" style="font-size:19px">' + v + '</div>' +
+      '<div class="tiny dim">' + esc(l) + '</div></span></div>';
+  }
+  function bar(l, v, t, txt) {
+    const p = pct(v, t);
+    return '<div class="bar-row"><span class="bar-lbl">' + esc(l) + '</span><span class="bar-track"><i class="bar-fill" style="width:' + p + '%;display:block"></i></span>' +
+      '<span class="bar-val">' + (txt || v) + '</span></div>';
+  }
+  function heatmap() {
+    const days = 84, cells = [];
+    const end = new Date(); end.setHours(0, 0, 0, 0);
+    for (let i = days - 1; i >= 0; i--) {
+      const d = new Date(end.getTime() - i * 864e5);
+      const k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      const s = st.days[k];
+      const v = s ? (s.nw || 0) * 2 + (s.rv || 0) + (s.ex || 0) * 10 : 0;
+      const lv = v === 0 ? '' : v < 15 ? 'l1' : v < 40 ? 'l2' : v < 80 ? 'l3' : 'l4';
+      cells.push('<span class="heat-cell ' + lv + '" title="' + k + '：' + (s && active(s) ? ('新学 ' + (s.nw || 0) + ' · 复习 ' + (s.rv || 0) + ' · 做题 ' + (s.ex || 0)) : '未学习') + '"></span>');
+    }
+    return '<div class="heat">' + cells.join('') + '</div>';
+  }
+};
+
+/* ---------------- 设置 ---------------- */
+window.VIEWS.settings = function () {
+  const st = S();
+  $('#view').innerHTML =
+  '<div class="page-head"><h1>设置</h1><div class="sub">调整学习计划、发音与数据管理。</div></div>' +
+
+  '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">' +
+    '<div class="card card-pad">' +
+      '<h3 style="font-size:16px" class="mb16">学习计划</h3>' +
+      '<div class="field"><label>备考级别</label><select class="select" id="s-level">' +
+        [[4, 'CET-4（四级）'], [6, 'CET-6（六级）'], [0, '四级 + 六级全部词库']].map(a =>
+          '<option value="' + a[0] + '"' + (st.settings.level === a[0] ? ' selected' : '') + '>' + a[1] + '</option>').join('') +
+      '</select></div>' +
+      '<div class="field"><label>每日新学单词数：<b id="v-dn">' + st.settings.dailyNew + '</b></label>' +
+        '<input type="range" class="input" id="s-dn" min="5" max="80" step="5" value="' + st.settings.dailyNew + '" style="padding:4px 0"></div>' +
+      '<div class="field"><label>每次测验题量：<b id="v-qs">' + st.settings.quizSize + '</b></label>' +
+        '<input type="range" class="input" id="s-qs" min="5" max="50" step="5" value="' + st.settings.quizSize + '" style="padding:4px 0"></div>' +
+      '<div class="tiny dim">四级建议每日 20–30 词，冲刺阶段可提到 50 词；六级词库更侧重学术词汇。</div>' +
+    '</div>' +
+
+    '<div class="card card-pad">' +
+      '<h3 style="font-size:16px" class="mb16">发音与界面</h3>' +
+      '<div class="field"><label>发音口音</label><select class="select" id="s-voice">' +
+        [['en-GB', '英式发音 (en-GB)'], ['en-US', '美式发音 (en-US)']].map(a =>
+          '<option value="' + a[0] + '"' + (st.settings.voice === a[0] ? ' selected' : '') + '>' + a[1] + '</option>').join('') +
+      '</select></div>' +
+      '<div class="field"><label>语速：<b id="v-rate">' + st.settings.rate.toFixed(2) + 'x</b></label>' +
+        '<input type="range" class="input" id="s-rate" min="0.6" max="1.3" step="0.05" value="' + st.settings.rate + '" style="padding:4px 0"></div>' +
+      '<div class="field"><label>翻卡时自动朗读</label><select class="select" id="s-auto">' +
+        [[true, '开启'], [false, '关闭']].map(a => '<option value="' + a[0] + '"' + (st.settings.autoSpeak === a[0] ? ' selected' : '') + '>' + a[1] + '</option>').join('') +
+      '</select></div>' +
+      '<div class="field"><label>深色模式</label><select class="select" id="s-theme">' +
+        [['light', '浅色'], ['dark', '深色']].map(a => '<option value="' + a[0] + '"' + (st.settings.theme === a[0] ? ' selected' : '') + '>' + a[1] + '</option>').join('') +
+      '</select></div>' +
+      '<button class="btn btn-sm" id="s-test">' + svg('volume') + ' 试听 pronunciation</button>' +
+      '<div class="tiny dim mt12">发音使用浏览器内置语音合成，无需联网；不同设备可用音色略有差异。</div>' +
+    '</div>' +
+  '</div>' +
+
+  '<div class="card card-pad mt16">' +
+    '<h3 style="font-size:16px" class="mb8">数据管理</h3>' +
+    '<div class="tiny dim mb16">所有学习进度保存在本机浏览器 localStorage 中。换设备或清理浏览器数据前请先导出备份。</div>' +
+    '<div class="row-wrap">' +
+      '<button class="btn btn-sm" id="d-export">' + svg('download') + ' 导出学习数据</button>' +
+      '<button class="btn btn-sm" id="d-import">' + svg('upload') + ' 导入学习数据</button>' +
+      '<button class="btn btn-sm" id="d-words">' + svg('upload') + ' 导入自定义词库</button>' +
+      '<button class="btn btn-sm" id="d-exams">' + svg('upload') + ' 导入自定义题库</button>' +
+      '<button class="btn btn-sm btn-bad" id="d-reset">' + svg('trash') + ' 清空全部进度</button>' +
+    '</div>' +
+    '<div class="tiny dim mt12">当前数据：已学 ' + Object.keys(st.ws).filter(k => st.ws[k].learned).length + ' 词 · 练习 ' +
+      Object.keys(st.exams).reduce((a, k) => a + st.exams[k].tries.length, 0) + ' 次 · 错题 ' +
+      (Object.keys(st.wrongQ).length + Object.keys(st.wrongW).length) + ' 条</div>' +
+  '</div>' +
+
+  '<div class="card card-pad mt16">' +
+    '<h3 style="font-size:16px" class="mb12">关于本站</h3>' +
+    '<div class="small muted" style="line-height:1.9">' +
+      'CET 学习站是面向大学生的四六级备考工具，包含 <b>间隔重复背单词</b> 与 <b>题型化真题演练</b> 两大模块。<br>' +
+      '词库收录 CET-4 核心词 ' + vocabStat(4).total + ' 个、CET-6 核心词 ' + vocabStat(6).total + ' 个，每词含音标、释义与双语例句。<br>' +
+      '题库按四级/六级各题型命题风格原创编写，含逐题精讲与评分要点，<b>不含官方历年真题原文</b>，可放心公开分发；如你已获授权，可通过「导入自定义题库」接入自己的真题内容。<br>' +
+      '本站为纯前端静态页面，无需注册、无广告、无数据上传，可离线使用。' +
+    '</div>' +
+  '</div>';
+
+  const bind = (id, fn) => { const el = $(id); if (el) el.addEventListener('change', fn); };
+  bind('#s-level', e => { st.settings.level = Number(e.target.value); save(); toast('已切换备考级别', 'ok'); });
+  bind('#s-voice', e => { st.settings.voice = e.target.value; save(); speak('This is the pronunciation you selected.'); });
+  bind('#s-auto', e => { st.settings.autoSpeak = e.target.value === 'true'; save(); });
+  bind('#s-theme', e => { st.settings.theme = e.target.value; window.applyTheme(); save(); window.route(); });
+  const dn = $('#s-dn'), qs = $('#s-qs'), rt = $('#s-rate');
+  dn.addEventListener('input', () => $('#v-dn').textContent = dn.value);
+  dn.addEventListener('change', () => { st.settings.dailyNew = Number(dn.value); save(); });
+  qs.addEventListener('input', () => $('#v-qs').textContent = qs.value);
+  qs.addEventListener('change', () => { st.settings.quizSize = Number(qs.value); save(); });
+  rt.addEventListener('input', () => $('#v-rate').textContent = Number(rt.value).toFixed(2) + 'x');
+  rt.addEventListener('change', () => { st.settings.rate = Number(rt.value); save(); });
+  $('#s-test').addEventListener('click', () => speak('Pronunciation practice makes perfect.'));
+
+  $('#d-export').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(st, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'cet-study-backup-' + window.today() + '.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast('已导出备份文件', 'ok');
+  });
+
+  $('#d-import').addEventListener('click', () => pasteModal('导入学习数据', '粘贴之前导出的 JSON 备份内容：', txt => {
+    const o = JSON.parse(txt);
+    if (!o || typeof o !== 'object' || !o.settings) throw new Error('格式不正确');
+    localStorage.setItem('cet_study_v1', JSON.stringify(o));
+    location.reload();
+  }));
+
+  $('#d-words').addEventListener('click', () => pasteModal('导入自定义词库', '每行一个单词，字段用逗号分隔：单词,音标,释义,级别(4/6),例句,例句译文\n\n也支持直接粘贴 JSON 数组：[["word","/ph/","n. 释义",4,"example","例句译文"]]', txt => {
+    const rows = parseWords(txt);
+    if (!rows.length) throw new Error('没有解析到有效单词');
+    st.imported.words = st.imported.words.concat(rows);
+    save(); toast('已导入 ' + rows.length + ' 个单词，正在刷新…', 'ok');
+    setTimeout(() => location.reload(), 700);
+  }));
+
+  $('#d-exams').addEventListener('click', () => pasteModal('导入自定义题库', '粘贴 JSON 数组，结构与内置题库一致（需含 id / level / type / title / weight / minutes 及对应题型字段）。', txt => {
+    const arr = JSON.parse(txt);
+    if (!Array.isArray(arr)) throw new Error('顶层必须是数组');
+    arr.forEach(e => { if (!e.id || !e.type) throw new Error('每道题必须包含 id 与 type'); });
+    st.imported.exams = st.imported.exams.concat(arr);
+    save(); toast('已导入 ' + arr.length + ' 套题，正在刷新…', 'ok');
+    setTimeout(() => location.reload(), 700);
+  }));
+
+  $('#d-reset').addEventListener('click', () => {
+    modal({
+      title: '清空全部学习进度？', sub: '单词记忆曲线、练习记录、错题本、收藏与草稿都会被删除，且无法恢复。建议先导出备份。',
+      okText: '确认清空', danger: true,
+      onOk() { localStorage.removeItem('cet_study_v1'); location.reload(); }
+    });
+  });
+
+  function pasteModal(title, tip, handler) {
+    modal({
+      title, okText: '导入', focus: false,
+      body: '<div class="tiny dim mb12" style="white-space:pre-wrap;line-height:1.8">' + esc(tip) + '</div>' +
+        '<textarea class="input" id="paste" rows="9" placeholder="在此粘贴内容…"></textarea>',
+      onOk(root) {
+        try { handler($('#paste', root).value.trim()); }
+        catch (e) { toast('导入失败：' + e.message, 'bad'); return true; }
+      }
+    });
+  }
+
+  function parseWords(txt) {
+    const t = txt.trim();
+    if (t.startsWith('[')) {
+      const arr = JSON.parse(t);
+      return arr.filter(r => Array.isArray(r) && r[0]).map(r => [String(r[0]).trim(), r[1] || '', r[2] || '', Number(r[3]) === 6 ? 6 : 4, r[4] || '', r[5] || '']);
+    }
+    return t.split(/\n+/).map(l => l.split(/[,，\t]/).map(s => s.trim())).filter(r => r[0] && /^[A-Za-z][A-Za-z' -]*$/.test(r[0]))
+      .map(r => [r[0], r[1] || '', r[2] || '', Number(r[3]) === 6 ? 6 : 4, r[4] || '', r[5] || '']);
+  }
+};
+
+})();
+
+</script>
+</body>
+</html>
